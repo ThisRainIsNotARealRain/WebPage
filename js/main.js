@@ -893,16 +893,18 @@
     var stageGlowRgb = ["132, 176, 202", "204, 166, 123", "229, 77, 62"];
     var stageLink = (platform && platform.querySelector(".stage-link")) || document.querySelector(".stage-link");
     var isEn = /^en\b/i.test(document.documentElement.lang || "");
+    var baseDomain = resolveEcosystemDomain();
+    var langQuery = isEn && baseDomain === "realrain.art" ? "?lang=en" : "";
     var stageTargets = isEn
       ? [
-          { href: "https://realrain.art/?lang=en", label: "Enter Crossroads · realrain.art ↗" },
-          { href: "https://kodo.realrain.art/?lang=en", label: "Enter Merch Kodo · kodo.realrain.art ↗" },
-          { href: "https://daily.realrain.art/", label: "Enter ACG Daily · daily.realrain.art ↗" },
+          { href: "https://crossroads." + baseDomain + "/" + langQuery, label: "Enter Crossroads · crossroads." + baseDomain + " ↗" },
+          { href: "https://kodo." + baseDomain + "/" + langQuery, label: "Enter Merch Kodo · kodo." + baseDomain + " ↗" },
+          { href: "https://daily." + baseDomain + "/", label: "Enter ACG Daily · daily." + baseDomain + " ↗" },
         ]
       : [
-          { href: "https://realrain.art/", label: "进入交汇之地 realrain.art ↗" },
-          { href: "https://kodo.realrain.art/", label: "进入造物工房 kodo.realrain.art ↗" },
-          { href: "https://daily.realrain.art/", label: "进入 ACG Daily · daily.realrain.art ↗" },
+          { href: "https://crossroads." + baseDomain + "/", label: "进入交汇之地 crossroads." + baseDomain + " ↗" },
+          { href: "https://kodo." + baseDomain + "/", label: "进入造物工房 kodo." + baseDomain + " ↗" },
+          { href: "https://daily." + baseDomain + "/", label: "进入 ACG Daily · daily." + baseDomain + " ↗" },
         ];
 
     function syncTabs(idx) {
@@ -1825,16 +1827,40 @@
     }, { passive: true });
   }
 
+  function resolveEcosystemDomain() {
+    var host = (location.hostname || "").toLowerCase();
+    if (/(?:^|\.)realrain\.co$/.test(host)) return "realrain.co";
+    if (/(?:^|\.)realrain\.art$/.test(host)) return "realrain.art";
+    return /^en\b/i.test(document.documentElement.lang || "") ? "realrain.co" : "realrain.art";
+  }
+
+  function initEcosystemLinks() {
+    var baseDomain = resolveEcosystemDomain();
+    var isEn = /^en\b/i.test(document.documentElement.lang || "");
+    var crossroadsHref = "https://crossroads." + baseDomain + (isEn && baseDomain === "realrain.art" ? "/?lang=en" : "/");
+    var ctaLinks = document.querySelectorAll("[data-crossroads-cta]");
+    for (var i = 0; i < ctaLinks.length; i++) {
+      ctaLinks[i].setAttribute("href", crossroadsHref);
+    }
+    var domainLabels = document.querySelectorAll("[data-crossroads-domain]");
+    for (var j = 0; j < domainLabels.length; j++) {
+      domainLabels[j].textContent = "crossroads." + baseDomain + " ↗";
+    }
+  }
+
   function initLanguageChoice() {
     var links = document.querySelectorAll("a[hreflang]");
     for (var i = 0; i < links.length; i++) {
       links[i].addEventListener("click", function () {
         var lang = String(this.getAttribute("hreflang") || "").toLowerCase();
         var choice = lang.indexOf("zh") === 0 ? "zh" : "en";
+        var host = (location.hostname || "").toLowerCase();
         var domain =
-          location.hostname === "realrain.co" || location.hostname.slice(-12) === ".realrain.co"
+          /(?:^|\.)realrain\.co$/.test(host)
             ? "; Domain=.realrain.co"
-            : "";
+            : /(?:^|\.)realrain\.art$/.test(host)
+              ? "; Domain=.realrain.art"
+              : "";
         var secure = location.protocol === "https:" ? "; Secure" : "";
         document.cookie =
           "rr_lang=" + choice + "; Max-Age=31536000; Path=/; SameSite=Lax" + domain + secure;
@@ -1848,5 +1874,6 @@
   initTurntableStage();
   initChapterRail();
   initMobileDrawer();
+  initEcosystemLinks();
   initLanguageChoice();
 })();
