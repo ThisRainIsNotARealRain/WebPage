@@ -891,6 +891,19 @@
 
     var stageGlowHex = ["#84B0CA", "#CCA67B", "#E54D3E"];
     var stageGlowRgb = ["132, 176, 202", "204, 166, 123", "229, 77, 62"];
+    var stageLink = (platform && platform.querySelector(".stage-link")) || document.querySelector(".stage-link");
+    var isEn = /^en\b/i.test(document.documentElement.lang || "");
+    var stageTargets = isEn
+      ? [
+          { href: "https://realrain.art/?lang=en", label: "Enter Crossroads · realrain.art ↗" },
+          { href: "https://kodo.realrain.art/?lang=en", label: "Enter Merch Kodo · kodo.realrain.art ↗" },
+          { href: "https://daily.realrain.art/", label: "Enter ACG Daily · daily.realrain.art ↗" },
+        ]
+      : [
+          { href: "https://realrain.art/", label: "进入交汇之地 realrain.art ↗" },
+          { href: "https://kodo.realrain.art/", label: "进入造物工房 kodo.realrain.art ↗" },
+          { href: "https://daily.realrain.art/", label: "进入 ACG Daily · daily.realrain.art ↗" },
+        ];
 
     function syncTabs(idx) {
       var mod = ((idx % total) + total) % total;
@@ -905,6 +918,10 @@
         tabBar.style.setProperty("--stage-idx", String(mod));
         tabBar.style.setProperty("--stage-glow", glowHex);
         tabBar.style.setProperty("--stage-glow-rgb", glowRgb);
+      }
+      if (stageLink && stageTargets[mod]) {
+        stageLink.setAttribute("href", stageTargets[mod].href);
+        stageLink.textContent = stageTargets[mod].label;
       }
       for (var t = 0; t < tabs.length; t++) {
         var tabIdx = parseInt(tabs[t].getAttribute("data-stage-tab"), 10);
