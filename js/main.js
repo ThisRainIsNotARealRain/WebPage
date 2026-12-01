@@ -1876,4 +1876,8 @@
   initMobileDrawer();
   initEcosystemLinks();
   initLanguageChoice();
+
+  if (location.origin === "https://realrain.co" || location.origin === "https://realrain.art") {
+    import("/site-analytics.js").catch(function () {});
+  }
 })();

@@ -8,11 +8,12 @@ RealRain bridges digital creation and everyday physical goods on one shared foun
 
 ## 官方入口 / Official Links
 
-- 公司官网（中文）: https://realrain.co/
-- Official Website (English): https://realrain.co/en/
-- 交汇之地 Crossroads: https://realrain.art/
-- 造物工房 Merch Kodo: https://kodo.realrain.art/
-- ACG Daily: https://daily.realrain.art/
+- 公司官网（国际 / 中文）: https://realrain.co/
+- Official Website (Global / English): https://realrain.co/en/
+- 公司官网（中国大陆）: https://realrain.art/
+- 交汇之地 Crossroads: https://crossroads.realrain.art/ （海外 / Global: https://crossroads.realrain.co/）
+- 造物工房 Merch Kodo: https://kodo.realrain.art/rainfair/merchant/ （海外 / Global: https://kodo.realrain.co/rainfair/merchant/）
+- ACG Daily: https://daily.realrain.art/ （海外 / Global: https://daily.realrain.co/）
 - 商务与合作联系 / Contact: mailto:contact@realrain.co
 
 ## 共享底层底座 / Shared Foundation
@@ -23,13 +24,13 @@ RealRain bridges digital creation and everyday physical goods on one shared foun
 
 ## 三大核心产品主线 / Three Core Product Lines
 
-1. **交汇之地 Crossroads** (`https://realrain.art/`)
+1. **交汇之地 Crossroads** (`https://crossroads.realrain.art/` / `https://crossroads.realrain.co/`)
    - 定位：自有消费与共创渠道（覆盖 Web、微信小程序与 Android 客户端）。
    - 功能：面向爱好者与创作者，浏览精选作品系列、微调定制并选购正版实体周边与独立店铺商品。
-2. **造物工房 Merch Kodo** (`https://kodo.realrain.art/`)
+2. **造物工房 Merch Kodo** (`https://kodo.realrain.art/rainfair/merchant/` / `https://kodo.realrain.co/rainfair/merchant/`)
    - 定位：商家与多渠道周边发行平台（工程代号 RainShop，覆盖 Web 商家工作台与 Android 客户端）。
    - 功能：面向 IP 方、原创品牌与周边主催的一站式经营平台，涵盖商品化素材整理、周边设计打样、独立品牌店铺装修、供应链/POD 对接及多渠道刊登履约核算。
-3. **ACG Daily** (`https://daily.realrain.art/`)
+3. **ACG Daily** (`https://daily.realrain.art/` / `https://daily.realrain.co/`)
    - 定位：可编程内容与日常陪伴入口（覆盖 Web 与 Android 客户端）。
    - 功能：聚合 28,000+ 部动画、漫画与游戏作品图鉴、个人可编程日报、发售与漫展日程日历、线下街区指南及智能助手。
 

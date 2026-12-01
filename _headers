@@ -22,6 +22,10 @@
   Cache-Control: public, max-age=3600
   Content-Type: text/plain; charset=utf-8
 
+/site-analytics.js
+  Cache-Control: public, max-age=3600
+  Content-Type: text/javascript; charset=utf-8
+
 /404.html
   Cache-Control: public, max-age=0, must-revalidate
   X-Robots-Tag: noindex, nofollow
