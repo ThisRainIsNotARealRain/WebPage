@@ -31,6 +31,16 @@ def load_build_fonts():
     return mod
 
 
+def load_build_solution_pages():
+    spec = importlib.util.spec_from_file_location(
+        "build_solution_pages", TOOLS_DIR / "build-solution-pages.py"
+    )
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def find_esbuild() -> str | None:
     candidates = [
         r"C:\Users\BeichenXu\Dev\ai-era\apps\server\node_modules\@esbuild\win32-x64\esbuild.exe",
@@ -115,6 +125,9 @@ def main() -> None:
 
     inject_page(ROOT / "index.html", root_css, js_min)
     inject_page(ROOT / "en" / "index.html", en_css, js_min)
+
+    build_solutions = load_build_solution_pages()
+    build_solutions.main()
 
 
 if __name__ == "__main__":

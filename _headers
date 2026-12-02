@@ -10,6 +10,24 @@
 /en/index.html
   Cache-Control: public, max-age=0, must-revalidate
 
+/merch-kodo/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/crossroads/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/daily/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/en/merch-kodo/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/en/crossroads/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/en/daily/*
+  Cache-Control: public, max-age=0, must-revalidate
+
 /robots.txt
   Cache-Control: public, max-age=3600
   Content-Type: text/plain; charset=utf-8

@@ -12,7 +12,11 @@ export const PRODUCTION_ORIGINS = new Set([
 const defaultProductionOrigin = 'https://realrain.art';
 const installedKey = Symbol.for('realrain.site-analytics');
 const pageTitles = {
-  '/': '首页', '/en': '英文首页', '/explore': '发现', '/community/market': '市集',
+  '/': '首页', '/en': '英文首页',
+  '/merch-kodo': '造物工房方案', '/en/merch-kodo': 'Merch Kodo',
+  '/crossroads': '交汇之地介绍', '/en/crossroads': 'Crossroads',
+  '/daily': 'ACG Daily 介绍', '/en/daily': 'ACG Daily',
+  '/explore': '发现', '/community/market': '市集',
   '/products': '周边选品', '/shops': '品牌店铺', '/rainfair/merchant': '造物工房',
   '/activities': '活动', '/activities/welcome': '欢迎来到交汇之地',
   '/activities/detail': '活动详情',
@@ -60,16 +64,52 @@ export function sanitizedUrl(value, baseOrigin = defaultProductionOrigin) {
   } catch { return ''; }
 }
 
+function sanitizeSourceToken(raw) {
+  const cleaned = String(raw || '').trim().toLowerCase();
+  return /^[a-z0-9._-]{1,40}$/.test(cleaned) ? cleaned : '';
+}
+
+function deriveFirstTouchSource(target, currentOrigin) {
+  try {
+    const utm = sanitizeSourceToken(new URLSearchParams(target.location.search || '').get('utm_source'));
+    if (utm) return utm;
+  } catch {}
+  try {
+    if (target.document.referrer) {
+      const refUrl = new URL(target.document.referrer, currentOrigin);
+      if (['https:', 'http:'].includes(refUrl.protocol) && !PRODUCTION_ORIGINS.has(refUrl.origin)) {
+        return refUrl.hostname.toLowerCase();
+      }
+    }
+  } catch {}
+  return 'direct';
+}
+
 export function installAnalytics(target, measurementId = MEASUREMENT_ID) {
   const currentOrigin = target?.location?.origin;
   if (!target || !PRODUCTION_ORIGINS.has(currentOrigin) || !/^G-[A-Z0-9]+$/.test(measurementId)) return;
   if (target.top && target.top !== target) return;
   if (target[installedKey]) return target[installedKey];
   const consentKey = 'realrain:analytics-consent:v1';
+  const firstTouchKey = 'realrain:first-touch:v1';
   const disableKey = 'ga-disable-' + measurementId;
   let initialized = false, lastPath;
   let previousPage = target.document.referrer ? sanitizedUrl(target.document.referrer, currentOrigin) : '';
   const allowed = () => {try {return target.localStorage.getItem(consentKey) === 'granted';} catch {return false;}};
+  function readFirstTouch(kind) {
+    try {
+      const stored = target.localStorage.getItem(firstTouchKey);
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (parsed && typeof parsed.source === 'string' && typeof parsed.landing === 'string') {
+          return {first_touch_source: parsed.source, first_touch_landing: parsed.landing};
+        }
+      }
+    } catch {}
+    const record = {source: deriveFirstTouchSource(target, currentOrigin), landing: currentOrigin + kind};
+    try {target.localStorage.setItem(firstTouchKey, JSON.stringify(record));} catch {}
+    return {first_touch_source: record.source, first_touch_landing: record.landing};
+  }
   function context() {
     const kind = pageKind(target.location.pathname);
     return {page_location: currentOrigin + kind, page_referrer: previousPage, page_title: pageTitles[kind] + ' · RealRain'};
@@ -79,10 +119,12 @@ export function installAnalytics(target, measurementId = MEASUREMENT_ID) {
     if (!initialized || !allowed() || target[disableKey]) return;
     const path = target.location.pathname;
     if (path === lastPath) return;
+    const kind = pageKind(path);
     const page = context();
+    const firstTouch = readFirstTouch(kind);
     gtag('set', page);
     gtag('config', measurementId, {send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false, ...page});
-    gtag('event', 'page_view', {...page, send_to: measurementId});
+    gtag('event', 'page_view', {...page, ...firstTouch, send_to: measurementId});
     previousPage = page.page_location;
     lastPath = path;
   }
@@ -91,6 +133,7 @@ export function installAnalytics(target, measurementId = MEASUREMENT_ID) {
     target[disableKey] = !enabled;
     if (!enabled) {
       if (initialized) gtag('consent', 'update', {analytics_storage: 'denied'});
+      try {target.localStorage.removeItem?.(firstTouchKey);} catch {}
       for (const cookie of (target.document.cookie || '').split(';')) {
         const name = cookie.split('=')[0].trim();
         if (/^_ga(?:_|$)/.test(name)) {

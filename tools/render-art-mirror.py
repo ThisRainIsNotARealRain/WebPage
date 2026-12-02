@@ -5,7 +5,8 @@ Usage:
 
 Keeps Cloudflare Pages root clean for https://realrain.co while giving
 https://realrain.art self-referencing canonical, og:url, robots.txt,
-sitemap.xml, JSON-LD, and both GSC + Bing verification meta tags on / and /en/.
+sitemap.xml, JSON-LD, and both GSC + Bing verification meta tags across
+/, /en/, and all 6 product solution pages.
 """
 
 from __future__ import annotations
@@ -23,28 +24,31 @@ BING_META = '<meta name="msvalidate.01" content="29A28827F2D19CEDD50B5C5C47F5ED1
 COPY_DIRS = ("assets", "css", "js")
 COPY_FILES = ("404.html", "llms.txt", "site-analytics.js")
 
+HTML_ROUTES = (
+    ("index.html", "/"),
+    ("en/index.html", "/en/"),
+    ("merch-kodo/index.html", "/merch-kodo/"),
+    ("en/merch-kodo/index.html", "/en/merch-kodo/"),
+    ("crossroads/index.html", "/crossroads/"),
+    ("en/crossroads/index.html", "/en/crossroads/"),
+    ("daily/index.html", "/daily/"),
+    ("en/daily/index.html", "/en/daily/"),
+)
 
-def rewrite_html(html: str, is_en: bool) -> str:
-    # 1. Self-referencing canonical + OG/Twitter URLs & image URLs -> realrain.art
-    if is_en:
-        html = html.replace(
-            '<link rel="canonical" href="https://realrain.co/en/" />',
-            '<link rel="canonical" href="https://realrain.art/en/" />',
-        )
-        html = html.replace(
-            '<meta property="og:url" content="https://realrain.co/en/" />',
-            '<meta property="og:url" content="https://realrain.art/en/" />',
-        )
-    else:
-        html = html.replace(
-            '<link rel="canonical" href="https://realrain.co/" />',
-            '<link rel="canonical" href="https://realrain.art/" />',
-        )
-        html = html.replace(
-            '<meta property="og:url" content="https://realrain.co/" />',
-            '<meta property="og:url" content="https://realrain.art/" />',
-        )
 
+def rewrite_html(html: str, route_path: str) -> str:
+    co_url = f"https://realrain.co{route_path}"
+    art_url = f"https://realrain.art{route_path}"
+
+    # 1. Self-referencing canonical + OG URL + OG/Twitter image URLs -> realrain.art
+    html = html.replace(
+        f'<link rel="canonical" href="{co_url}" />',
+        f'<link rel="canonical" href="{art_url}" />',
+    )
+    html = html.replace(
+        f'<meta property="og:url" content="{co_url}" />',
+        f'<meta property="og:url" content="{art_url}" />',
+    )
     html = html.replace(
         "https://realrain.co/assets/media/art/realrain-og.jpg",
         "https://realrain.art/assets/media/art/realrain-og.jpg",
@@ -60,12 +64,14 @@ def rewrite_html(html: str, is_en: bool) -> str:
     if 'name="msvalidate.01"' not in html:
         html = html.replace(GSC_ART_META, f"{GSC_ART_META}\n  {BING_META}", 1)
 
-    # 3. Rewrite JSON-LD Organization/WebSite primary URLs to realrain.art, keep realrain.co in sameAs
+    # 3. Rewrite JSON-LD primary URLs to realrain.art (keeping realrain.co in sameAs)
     def rewrite_ld(match: re.Match[str]) -> str:
         block = match.group(0)
         block = block.replace('"https://realrain.co/#organization"', '"https://realrain.art/#organization"')
         block = block.replace('"https://realrain.co/#website"', '"https://realrain.art/#website"')
-        block = block.replace('"url": "https://realrain.co/"', '"url": "https://realrain.art/"')
+        block = block.replace(f'"{co_url}"', f'"{art_url}"')
+        block = block.replace('"https://realrain.co/"', '"https://realrain.art/"')
+        block = block.replace('"https://realrain.co/en/"', '"https://realrain.art/en/"')
         block = block.replace(
             '"logo": "https://realrain.co/assets/logo/realrain-favicon-celadon.png"',
             '"logo": "https://realrain.art/assets/logo/realrain-favicon-celadon.png"',
@@ -75,6 +81,9 @@ def rewrite_html(html: str, is_en: bool) -> str:
             '"https://realrain.co/",',
             1,
         )
+        block = block.replace("https://kodo.realrain.co/", "https://kodo.realrain.art/")
+        block = block.replace("https://crossroads.realrain.co/", "https://crossroads.realrain.art/")
+        block = block.replace("https://daily.realrain.co/", "https://daily.realrain.art/")
         return block
 
     html = re.sub(
@@ -94,9 +103,7 @@ def rewrite_robots(text: str) -> str:
 
 
 def rewrite_sitemap(text: str) -> str:
-    text = text.replace("<loc>https://realrain.co/</loc>", "<loc>https://realrain.art/</loc>")
-    text = text.replace("<loc>https://realrain.co/en/</loc>", "<loc>https://realrain.art/en/</loc>")
-    return text
+    return text.replace("<loc>https://realrain.co/", "<loc>https://realrain.art/")
 
 
 def render(out_dir: Path) -> None:
@@ -115,17 +122,18 @@ def render(out_dir: Path) -> None:
         if src.exists():
             shutil.copy2(src, tmp_dir / filename)
 
-    (tmp_dir / "index.html").write_text(
-        rewrite_html((ROOT / "index.html").read_text(encoding="utf-8"), is_en=False),
-        encoding="utf-8",
-        newline="\n",
-    )
-    (tmp_dir / "en").mkdir(parents=True, exist_ok=True)
-    (tmp_dir / "en" / "index.html").write_text(
-        rewrite_html((ROOT / "en" / "index.html").read_text(encoding="utf-8"), is_en=True),
-        encoding="utf-8",
-        newline="\n",
-    )
+    for rel_file, route_path in HTML_ROUTES:
+        src_file = ROOT / rel_file
+        if not src_file.exists():
+            raise FileNotFoundError(f"Missing WebPage HTML file: {src_file}")
+        dst_file = tmp_dir / rel_file
+        dst_file.parent.mkdir(parents=True, exist_ok=True)
+        dst_file.write_text(
+            rewrite_html(src_file.read_text(encoding="utf-8"), route_path),
+            encoding="utf-8",
+            newline="\n",
+        )
+
     (tmp_dir / "robots.txt").write_text(
         rewrite_robots((ROOT / "robots.txt").read_text(encoding="utf-8")),
         encoding="utf-8",
@@ -140,7 +148,7 @@ def render(out_dir: Path) -> None:
     if out_dir.exists():
         shutil.rmtree(out_dir)
     tmp_dir.rename(out_dir)
-    print(f"Rendered realrain.art mirror at {out_dir}")
+    print(f"Rendered realrain.art mirror at {out_dir} ({len(HTML_ROUTES)} HTML routes)")
 
 
 if __name__ == "__main__":
