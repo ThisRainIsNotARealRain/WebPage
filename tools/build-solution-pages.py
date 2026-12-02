@@ -471,7 +471,7 @@ def render_page(cfg: dict) -> str:
         }});
       }}
       var s = document.createElement("script");
-      s.src = "/site-analytics.js";
+      s.src = "/site-analytics.js?v=20261202";
       s.async = true;
       document.head.appendChild(s);
     }})();

@@ -1878,6 +1878,6 @@
   initLanguageChoice();
 
   if (location.origin === "https://realrain.co" || location.origin === "https://realrain.art") {
-    import("/site-analytics.js").catch(function () {});
+    import("/site-analytics.js?v=20261202").catch(function () {});
   }
 })();

@@ -22,7 +22,7 @@ GSC_ART_META = '<meta name="google-site-verification" content="CH2LsGky8nV9t6RXc
 BING_META = '<meta name="msvalidate.01" content="29A28827F2D19CEDD50B5C5C47F5ED14" />'
 
 COPY_DIRS = ("assets", "css", "js")
-COPY_FILES = ("404.html", "llms.txt", "site-analytics.js")
+COPY_FILES = ("404.html", "llms.txt", "site-analytics.js", "9b4e7d2a1c8f6053e4a9b2c7d1f80e3a.txt")
 
 HTML_ROUTES = (
     ("index.html", "/"),

@@ -41,8 +41,12 @@
   Content-Type: text/plain; charset=utf-8
 
 /site-analytics.js
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=300
   Content-Type: text/javascript; charset=utf-8
+
+/9b4e7d2a1c8f6053e4a9b2c7d1f80e3a.txt
+  Cache-Control: public, max-age=86400
+  Content-Type: text/plain; charset=utf-8
 
 /404.html
   Cache-Control: public, max-age=0, must-revalidate
