@@ -17,7 +17,7 @@ const pageTitles = {
   '/crossroads': '交汇之地介绍', '/en/crossroads': 'Crossroads',
   '/daily': 'ACG Daily 介绍', '/en/daily': 'ACG Daily',
   '/explore': '发现', '/community/market': '市集',
-  '/products': '周边选品', '/shops': '品牌店铺', '/rainfair/merchant': '造物工房',
+  '/products': '周边选品', '/shops': '品牌店铺', '/store': '独立店铺', '/rainfair/merchant': '造物工房',
   '/activities': '活动', '/activities/welcome': '欢迎来到交汇之地',
   '/activities/detail': '活动详情',
   '/help': '帮助', '/terms': '用户协议', '/privacy': '隐私政策',
@@ -33,6 +33,7 @@ const pageTitles = {
 function pageKind(pathname) {
   const path = pathname.replace(/\/+$/, '') || '/';
   if (Object.hasOwn(pageTitles, path)) return path;
+  if (path === '/store' || path.startsWith('/store/')) return '/store';
   if (path.startsWith('/rainfair/merchant/')) return '/rainfair/merchant';
   if (path.startsWith('/shops/')) return '/shops';
   if (/^\/@[^/]+(?:\/[^/]+)?\/(?:manage|hall|review|imprint|archive)(?:\/|$)/.test(path)) return '/workroom';
