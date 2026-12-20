@@ -218,7 +218,7 @@ const HTML = `<!doctype html>
     <div class="center">
       <div class="seal">REALRAIN · HACK TO THE WONDERLAND</div>
       <h1>让想象世界，<br>进入现实生活。</h1>
-      <p class="sub">多模态智能 · 可编程契约 · 交汇之地 · 造物工房 · ACG Daily</p>
+      <p class="sub">多模态智能 · 可编程契约 · 交汇之地 · 造物工房与市集 · ACG Daily</p>
     </div>
     <div class="bottom">
       <span>Hack to the Wonderland</span>

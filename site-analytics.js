@@ -8,6 +8,10 @@ export const PRODUCTION_ORIGINS = new Set([
   'https://crossroads.realrain.co',
   'https://kodo.realrain.art',
   'https://kodo.realrain.co',
+  'https://market.realrain.art',
+  'https://market.realrain.co',
+  'https://daily.realrain.art',
+  'https://daily.realrain.co',
 ]);
 const defaultProductionOrigin = 'https://realrain.art';
 const installedKey = Symbol.for('realrain.site-analytics');

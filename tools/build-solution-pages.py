@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 GSC_CO_ID = "OOME1cFBIqfPWIe4tlzrmNE7grsRuY8s_axk7-4SNHc"
 BING_ID = "29A28827F2D19CEDD50B5C5C47F5ED14"
-OG_IMAGE = "https://realrain.co/assets/media/art/realrain-og.jpg?v=20261119-13"
+OG_IMAGE = "https://realrain.co/assets/media/art/realrain-og.jpg?v=20261220-1"
 
 INLINE_CSS = """
 :root{--bg:#050606;--surface:#0c0e0e;--border:rgba(244,243,239,.1);--border-hi:rgba(140,162,155,.38);--ink:#f4f3ef;--muted:#a1a09c;--subtle:#7e7e79;--accent:#8ca29b;--font-display:"Songti SC","Noto Serif SC",Georgia,serif;--font-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Segoe UI",Roboto,sans-serif}
@@ -76,34 +76,35 @@ PAGES = [
         "lang": "zh",
         "html_lang": "zh-Hans",
         "og_locale": "zh_CN",
-        "title": "造物工房 Merch Kodo｜二次元周边打样、POD 按需生产与独立店铺发行平台 - 非雨 RealRain",
-        "description": "面向二次元 IP 方、同人社团与独立创作者的一站式周边开发与多渠道发行工作台：支持马口铁吧唧、亚克力立牌、色纸等谷子打样、零库存 POD 按需生产、独立品牌建店与履约核算。",
-        "eyebrow": "Merch Kodo · 造物工房",
-        "h1": "二次元周边开发、POD 按需生产与多渠道独立店铺",
-        "lead": "造物工房（Merch Kodo / RainShop）面向 IP 方、原创品牌与同人主催，打通从角色素材整理、参数化刀版打样、零库存按需生产到独立品牌店铺与多渠道履约核算的完整周边经营链路。",
+        "title": "造物工房 · 市集 Merch Kodo / Kodo Market｜AI 周边造物、多渠道发行与消费市集 - 非雨 RealRain",
+        "description": "非雨 RealRain 周边商业化双端体系：造物工房 Merch Kodo 面向商家与主催提供 AI 周边打样、零库存 POD 按需生产与多渠道独立建店；造物工房市集 Kodo Market 面向二次元消费者聚合独立店铺与正版实体周边。",
+        "eyebrow": "Merch Kodo / Kodo Market · 造物工房与市集",
+        "h1": "商家 AI 周边造物与多渠道发行，直连造物工房市集",
+        "lead": "造物工房（Merch Kodo）与造物工房市集（Kodo Market）是一体两面的实体周边网络。商家在造物工房完成素材整理、参数化刀版打样、零库存 POD 按需生产与多渠道履约核算，商品一键直达自有消费市集网页、微信小程序与 Android 端。",
         "cta_label": "进入造物工房商家工作台 ↗",
         "cta_co": "https://kodo.realrain.co/?utm_source=realrain_web&utm_medium=solution_page&utm_campaign=merch-kodo",
         "cta_art": "https://kodo.realrain.art/?utm_source=realrain_web&utm_medium=solution_page&utm_campaign=merch-kodo",
-        "secondary_label": "查看交汇之地消费者商城",
-        "secondary_href": "/crossroads/",
+        "secondary_label": "逛造物工房市集 Kodo Market ↗",
+        "secondary_href": "https://market.realrain.co/?utm_source=realrain_web&utm_medium=solution_page&utm_campaign=kodo-market",
+        "secondary_art_href": "https://market.realrain.art/?utm_source=realrain_web&utm_medium=solution_page&utm_campaign=kodo-market",
         "image": "/assets/media/editions/merch-kodo-ui.webp?v=20261122-1",
-        "image_alt": "造物工房 Merch Kodo 二次元周边打样、POD 按需生产与品牌店铺工作台界面",
+        "image_alt": "造物工房与市集 Merch Kodo / Kodo Market 商家周边打样、POD 按需生产与消费市集界面",
         "app_type": "SoftwareApplication",
-        "app_name": "造物工房 Merch Kodo",
+        "app_name": "造物工房 · 市集 Merch Kodo / Kodo Market",
         "app_category": "BusinessApplication",
-        "app_os": "Web, Android",
+        "app_os": "Web, WeChat Mini-Program, Android",
         "app_url": "https://kodo.realrain.co/",
-        "capabilities_heading": "核心能力",
+        "capabilities_heading": "双端核心能力",
         "capabilities": [
-            ("谷子打样与印前工艺", "围绕马口铁徽章（吧唧）、亚克力立牌、卡片色纸与织物等高频二次元品类，提供标准化参数刀版与清晰工艺规格。"),
-            ("零库存 POD 按需生产", "按订单触发柔性供应链生产与发货，大幅降低同人社团与独立品牌的前期压货风险与起订量门槛。"),
-            ("独立品牌建店与多渠道发行", "统一管理商品 SKU、店铺页面与发货履约，一键对接交汇之地 Web 与微信小程序等消费者渠道。"),
+            ("AI 周边造物与印前工艺", "围绕马口铁徽章（吧唧）、亚克力立牌、卡片色纸与织物等高频二次元品类，提供标准化参数刀版与清晰工艺规格。"),
+            ("零库存 POD 与多渠道发行", "按订单触发柔性供应链按需生产与发货，统一管理 SKU、独立品牌店铺装修与多渠道履约核算。"),
+            ("造物工房市集直达消费者", "发布后的周边同步呈现于造物工房市集 Kodo Market（Web、微信小程序与 Android），材质工艺与发货周期清晰透明。"),
         ],
         "faq_heading": "常见问题",
         "faqs": [
-            ("造物工房 Merch Kodo 适合哪些商家或创作者？", "适合二次元 IP 版权方、原创插画师、同人社团主催及独立周边品牌，用于快速完成谷子商品化开发、打样与线上发售。"),
+            ("造物工房 Merch Kodo 与造物工房市集 Kodo Market 是什么关系？", "两者是非雨实体周边业务的一体两面：造物工房（kodo.realrain.art）服务 IP 方、同人社团与独立商家进行商品开发与多渠道发行，造物工房市集（market.realrain.art）面向二次元爱好者提供发现、定制与选购正版周边的消费渠道。"),
             ("是否支持无库存 POD 按需生产与小批量打样？", "支持。工作台直接对接柔性按需生产（POD）与多工艺供应链，可根据作品热度灵活选择按需生产或小批量现货发售。"),
-            ("上架后的商品会同步展示在哪些渠道？", "在造物工房配置并审核发布的商品，可同步展示在您的独立品牌店铺及交汇之地 Crossroads 网页与微信小程序中。"),
+            ("消费者可以通过哪些终端逛造物工房市集？", "消费者可以通过浏览器访问 market.realrain.art（海外访问 market.realrain.co），或通过微信小程序与 Android 客户端浏览独立店铺并下单。"),
         ],
     },
     {
@@ -111,34 +112,35 @@ PAGES = [
         "lang": "en",
         "html_lang": "en",
         "og_locale": "en_US",
-        "title": "Merch Kodo | Anime Merch POD, Custom Sampling & Creator Storefront Platform - RealRain",
-        "description": "End-to-end anime merchandise development and multichannel publishing studio for IP holders, indie brands, and creators: custom pin & standee sampling, zero-inventory POD fulfillment, and branded storefronts.",
-        "eyebrow": "Merch Kodo · RainShop",
-        "h1": "Anime Merch POD, Custom Sampling & Multichannel Storefronts",
-        "lead": "Merch Kodo (RainShop) gives IP holders, indie labels, and fan circles one workspace to turn character artwork into print-ready merchandise, run zero-inventory print-on-demand fulfillment, and publish to branded storefronts.",
+        "title": "Merch Kodo & Kodo Market | AI Merch Studio, POD & Consumer Marketplace - RealRain",
+        "description": "Two sides of RealRain's physical merchandise network: Merch Kodo for AI merch sampling, zero-inventory POD, and multichannel storefront publishing, paired with Kodo Market for first-party consumer discovery.",
+        "eyebrow": "Merch Kodo / Kodo Market",
+        "h1": "AI Merch Studio, Multichannel Publishing & Consumer Marketplace",
+        "lead": "Merch Kodo and Kodo Market work as two sides of one network. IP holders, indie brands, and circles design print-ready merchandise, run zero-inventory POD, and manage storefronts in Merch Kodo, publishing directly to Kodo Market across web, mini-program, and Android.",
         "cta_label": "Open Merch Kodo Workspace ↗",
         "cta_co": "https://kodo.realrain.co/?utm_source=realrain_web&utm_medium=solution_page&utm_campaign=merch-kodo",
         "cta_art": "https://kodo.realrain.art/?utm_source=realrain_web&utm_medium=solution_page&utm_campaign=merch-kodo",
-        "secondary_label": "Explore Crossroads Marketplace",
-        "secondary_href": "/en/crossroads/",
+        "secondary_label": "Visit Kodo Market ↗",
+        "secondary_href": "https://market.realrain.co/?utm_source=realrain_web&utm_medium=solution_page&utm_campaign=kodo-market",
+        "secondary_art_href": "https://market.realrain.art/?utm_source=realrain_web&utm_medium=solution_page&utm_campaign=kodo-market",
         "image": "/assets/media/editions/merch-kodo-ui.webp?v=20261122-1",
-        "image_alt": "Merch Kodo anime merch POD, product studio, and storefront publishing workspace",
+        "image_alt": "Merch Kodo and Kodo Market AI merch studio, POD publishing, and marketplace interface",
         "app_type": "SoftwareApplication",
-        "app_name": "Merch Kodo",
+        "app_name": "Merch Kodo / Kodo Market",
         "app_category": "BusinessApplication",
-        "app_os": "Web, Android",
+        "app_os": "Web, WeChat Mini-Program, Android",
         "app_url": "https://kodo.realrain.co/",
         "capabilities_heading": "Core Capabilities",
         "capabilities": [
-            ("Print-Ready Merch Studio", "Standardized die-lines and craft specs for tinplate badges, acrylic standees, collector cards, prints, and apparel."),
-            ("Zero-Inventory POD Fulfillment", "Flexible on-demand production triggered by real orders so creators and circles launch drops without warehouse risk."),
-            ("Branded Storefronts & Multichannel Sync", "Manage SKUs, storefronts, and fulfillment settlement from one studio and publish seamlessly to Crossroads web and mini-program."),
+            ("Print-Ready AI Merch Studio", "Standardized die-lines and craft specs for tinplate badges, acrylic standees, collector cards, prints, and apparel."),
+            ("Zero-Inventory POD & Multichannel Sync", "Flexible on-demand production triggered by real orders, paired with branded storefronts and fulfillment settlement."),
+            ("First-Party Kodo Market Channel", "Published drops flow straight into Kodo Market across web, WeChat Mini-Program, and Android with transparent materials and lead times."),
         ],
         "faq_heading": "Frequently Asked Questions",
         "faqs": [
-            ("Who is Merch Kodo built for?", "Anime IP holders, independent artists, doujin circles, and merchandise studios looking for a streamlined workflow from artwork to physical fulfillment."),
+            ("How do Merch Kodo and Kodo Market work together?", "Merch Kodo (kodo.realrain.co) is the merchant studio for product development, POD fulfillment, and multichannel publishing, while Kodo Market (market.realrain.co) is the first-party consumer marketplace where fans collect physical editions."),
             ("Does Merch Kodo support zero-inventory print on demand?", "Yes. Creators can publish POD drops with flexible production and fulfillment, avoiding high upfront MOQs and leftover inventory."),
-            ("Where do products published in Merch Kodo appear?", "Published items appear in your branded storefront and across the Crossroads web and WeChat Mini-Program discovery channels."),
+            ("Where can fans shop on Kodo Market?", "Fans can visit market.realrain.co globally (or market.realrain.art in mainland China) on web, WeChat Mini-Program, and Android."),
         ],
     },
     {
@@ -146,34 +148,34 @@ PAGES = [
         "lang": "zh",
         "html_lang": "zh-Hans",
         "og_locale": "zh_CN",
-        "title": "交汇之地 Crossroads｜二次元创作者作品集、同人店铺与正版谷子商城 - 非雨 RealRain",
-        "description": "交汇之地 Crossroads 是非雨 RealRain 面向二次元爱好者与创作者的消费与发现渠道：聚合独立创作者主页、入驻周边店铺与精选原创谷子，支持网页与微信小程序下单。",
+        "title": "交汇之地 Crossroads｜AI 创意总监与多角色数字共创平台 - 非雨 RealRain",
+        "description": "交汇之地 Crossroads 是非雨 RealRain 打造的 AI 创意总监与多角色数字共创平台，支持创作者与内容团队在统一设定约束下开展世界观构建、角色美术与视觉叙事协同。",
         "eyebrow": "Crossroads · 交汇之地",
-        "h1": "发现独立创作者、入驻店铺与精选二次元实体周边",
-        "lead": "交汇之地（Crossroads）连接创作者主页、品牌独立店铺与实体谷子目录。爱好者可以在网页与微信小程序中浏览原创系列、查看每件周边的材质工艺与发货时效，并直接选购正版实体作品。",
+        "h1": "AI 创意总监与多角色数字共创平台",
+        "lead": "交汇之地（Crossroads）面向原创作者、企划与内容团队，提供由 AI 创意总监协同督导的数字共创工作流。在统一的角色与世界观约束下，多角色分工推进设定、分镜与视觉资产，让数字创意清晰演进。",
         "cta_label": "进入交汇之地 Crossroads ↗",
         "cta_co": "https://crossroads.realrain.co/?utm_source=realrain_web&utm_medium=solution_page&utm_campaign=crossroads",
         "cta_art": "https://crossroads.realrain.art/?utm_source=realrain_web&utm_medium=solution_page&utm_campaign=crossroads",
-        "secondary_label": "我是商家/主催，了解造物工房",
+        "secondary_label": "了解造物工房与市集",
         "secondary_href": "/merch-kodo/",
         "image": "/assets/media/editions/crossroads-ui.webp?v=20261121-1",
-        "image_alt": "交汇之地 Crossroads 精选作品系列、独立店铺与实体周边选购界面",
+        "image_alt": "交汇之地 Crossroads AI 创意总监与多角色数字共创平台界面",
         "app_type": "WebApplication",
         "app_name": "交汇之地 Crossroads",
-        "app_category": "ShoppingApplication",
-        "app_os": "Web, WeChat Mini-Program, Android",
+        "app_category": "DesignApplication",
+        "app_os": "Web",
         "app_url": "https://crossroads.realrain.co/",
-        "capabilities_heading": "你能在这里发现什么",
+        "capabilities_heading": "核心共创能力",
         "capabilities": [
-            ("精选原创谷子与工艺透明", "覆盖马口铁吧唧、收藏卡片、立牌等多元实体周边，清晰展示材质、尺寸规格与预计发货周期。"),
-            ("独立创作者与社团店铺矩阵", "按创作者主页、系列作品或入驻店铺自由浏览，直接支持喜爱的原创画师与独立品牌。"),
-            ("网页与微信小程序无缝衔接", "支持支付宝、微信支付及完整履约追踪，随时随地收藏与回购限量及常驻周边。"),
+            ("AI 创意总监督导", "围绕世界观设定、美术风格与角色一致性提供结构化审校与迭代建议，降低多人协同中的走形与返工。"),
+            ("多角色协同工作流", "支持编剧、画师、策划与监修在同一项目空间内并行推进分镜、立绘与衍生方案，版本脉络清晰可查。"),
+            ("无缝衔接实体商品化", "在统一 RealRain 账户与授权契约下，成熟的数字设定与视觉资产可直接对接造物工房 Merch Kodo 推进实体周边开发。"),
         ],
         "faq_heading": "常见问题",
         "faqs": [
-            ("交汇之地 Crossroads 上售卖的周边是正版授权或原创的吗？", "是的。入驻店铺由创作者、社团或品牌方通过造物工房 Merch Kodo 直接开设与上架，来源与署名清晰可溯。"),
-            ("可以通过哪些终端访问和下单？", "您可以通过桌面/移动端浏览器访问 crossroads.realrain.art（海外访问 crossroads.realrain.co），或在微信小程序中直接浏览购买。"),
-            ("创作者如何在交汇之地开店上架周边？", "注册统一的 RealRain 账户后进入造物工房 Merch Kodo，即可配置店铺、打样或接入按需生产并一键发布至交汇之地。"),
+            ("交汇之地 Crossroads 的核心定位是什么？", "交汇之地是非雨 RealRain 旗下的独立 AI 创意总监与多角色数字共创平台，专注辅助原创作者与团队完成世界观设定、角色与视觉内容协同创作。"),
+            ("交汇之地与造物工房市集 Kodo Market 有何区别？", "交汇之地聚焦上游数字内容与 AI 协同共创；实体周边打样、商家建店与消费者市集选购由造物工房 Merch Kodo 与造物工房市集 Kodo Market 承接。"),
+            ("在交汇之地创作的设定能否进一步制作实体周边？", "可以。凭借统一的 RealRain 账户与清晰署名记录，创作者可将定稿视觉资产引入造物工房 Merch Kodo 完成打样、POD 生产并在造物工房市集发售。"),
         ],
     },
     {
@@ -181,34 +183,34 @@ PAGES = [
         "lang": "en",
         "html_lang": "en",
         "og_locale": "en_US",
-        "title": "Crossroads | Indie Anime Creator Marketplace & Physical Merch Storefronts - RealRain",
-        "description": "Discover independent anime creators, curated series, and branded merch storefronts on RealRain Crossroads. Transparent materials, craft specs, and physical editions across web and mini-program.",
-        "eyebrow": "Crossroads · Consumer Channel",
-        "h1": "Discover Indie Creators, Branded Shops & Physical Anime Merch",
-        "lead": "Crossroads brings creator portfolios, curated art series, and branded merchandise storefronts together. Fans explore physical editions with transparent materials and fulfillment timelines across web and mini-program.",
-        "cta_label": "Explore Crossroads ↗",
+        "title": "Crossroads | AI Creative Director & Multi-Role Digital Co-Creation Platform - RealRain",
+        "description": "Crossroads by RealRain is an AI Creative Director and multi-role digital co-creation platform for creators and teams building worlds, characters, and visual stories with clear attribution.",
+        "eyebrow": "Crossroads · AI Co-Creation",
+        "h1": "AI Creative Director & Multi-Role Digital Co-Creation",
+        "lead": "Crossroads equips independent creators, storytellers, and creative teams with AI-supervised multi-role workflows. Keep character design, world lore, and visual direction coherent across collaborators from concept to production.",
+        "cta_label": "Open Crossroads ↗",
         "cta_co": "https://crossroads.realrain.co/?utm_source=realrain_web&utm_medium=solution_page&utm_campaign=crossroads",
         "cta_art": "https://crossroads.realrain.art/?utm_source=realrain_web&utm_medium=solution_page&utm_campaign=crossroads",
-        "secondary_label": "Selling Merch? Explore Merch Kodo",
+        "secondary_label": "Explore Merch Kodo & Market",
         "secondary_href": "/en/merch-kodo/",
         "image": "/assets/media/editions/crossroads-ui.webp?v=20261121-1",
-        "image_alt": "Crossroads curated series, creator portfolios, and physical merch storefront interface",
+        "image_alt": "Crossroads AI Creative Director and multi-role digital co-creation workspace interface",
         "app_type": "WebApplication",
         "app_name": "Crossroads",
-        "app_category": "ShoppingApplication",
-        "app_os": "Web, WeChat Mini-Program, Android",
+        "app_category": "DesignApplication",
+        "app_os": "Web",
         "app_url": "https://crossroads.realrain.co/",
-        "capabilities_heading": "What You Can Explore",
+        "capabilities_heading": "Core Co-Creation Capabilities",
         "capabilities": [
-            ("Curated Physical Merch Catalog", "Browse tinplate badges, collector cards, acrylic standees, and seasonal drops with clear material and shipping specs."),
-            ("Creator Portfolios & Indie Shops", "Follow creator profiles, art series, and independent storefronts directly backed by verified studios."),
-            ("Web & Mini-Program Commerce", "Smooth browsing, checkout, and fulfillment tracking across desktop web, mobile web, and WeChat Mini-Program."),
+            ("AI Creative Direction & Supervision", "Structured consistency checks and creative guidance across character sheets, visual tone, and world rules."),
+            ("Multi-Role Collaborative Workflows", "Writers, illustrators, and directors iterate together on storyboards, visual assets, and derivative concepts with full version history."),
+            ("Direct Path to Physical Editions", "Under one RealRain Account and clear attribution contract, finalized artwork transitions smoothly into Merch Kodo and Kodo Market."),
         ],
         "faq_heading": "Frequently Asked Questions",
         "faqs": [
-            ("Are items on Crossroads directly published by creators and brands?", "Yes. Storefronts are operated directly by creators, circles, and studios via Merch Kodo with clear attribution."),
-            ("How can I browse Crossroads?", "Visit crossroads.realrain.co globally (or crossroads.realrain.art in mainland China) on desktop or mobile, or use the WeChat Mini-Program."),
-            ("How do I open my own shop on Crossroads?", "Sign in with your RealRain Account in Merch Kodo to build your storefront, set up POD or stock SKUs, and publish straight to Crossroads."),
+            ("What is Crossroads built for?", "Crossroads is RealRain's AI Creative Director and digital co-creation platform for building cohesive worlds, characters, and visual stories across multiple collaborators."),
+            ("How is Crossroads different from Kodo Market?", "Crossroads focuses on upstream digital creation and AI-supervised collaboration, while physical merch production and consumer shopping live in Merch Kodo and Kodo Market."),
+            ("Can artwork created in Crossroads be turned into physical merchandise?", "Yes. With unified RealRain Accounts and clear attribution, creators can bring approved assets directly into Merch Kodo for sampling, POD, and Kodo Market drops."),
         ],
     },
     {
@@ -216,18 +218,18 @@ PAGES = [
         "lang": "zh",
         "html_lang": "zh-Hans",
         "og_locale": "zh_CN",
-        "title": "ACG Daily｜二次元新番排期、发售日历与个人可编程每日资讯 - 非雨 RealRain",
-        "description": "ACG Daily 是非雨 RealRain 推出的二次元内容与日程陪伴入口：提供个人可编程每日资讯流、动画/漫画/游戏发售日历、线下漫展街区指南与智能助手。",
-        "eyebrow": "ACG Daily · 每日资讯与日历",
-        "h1": "二次元新番排期、发售日历与可编程个人日报",
-        "lead": "ACG Daily 为二次元爱好者整合高频日常体验：按个人偏好编排每日动画、漫画与游戏动态，跟踪播出与发售日历、探索线下二次元街区，并在统一账户下自然衔接交汇之地周边发现。",
+        "title": "ACG Daily｜二次元日刊、新番发售日历与可编程个人日报 - 非雨 RealRain",
+        "description": "ACG Daily 是非雨 RealRain 推出的二次元日刊与发售日历入口：提供个人可编程每日资讯流、动画/漫画/游戏发售日历、线下漫展街区指南与智能助手。",
+        "eyebrow": "ACG Daily · 二次元日刊与发售日历",
+        "h1": "二次元日刊、发售日历与可编程个人日报",
+        "lead": "ACG Daily 为二次元爱好者整合高频日常体验：按个人偏好编排每日动画、漫画与游戏动态，跟踪播出与发售日历、探索线下二次元街区，并在统一账户下自然衔接造物工房市集实体周边发现。",
         "cta_label": "打开 ACG Daily ↗",
         "cta_co": "https://daily.realrain.co/?utm_source=realrain_web&utm_medium=solution_page&utm_campaign=daily",
         "cta_art": "https://daily.realrain.art/?utm_source=realrain_web&utm_medium=solution_page&utm_campaign=daily",
-        "secondary_label": "探索交汇之地实体周边",
-        "secondary_href": "/crossroads/",
+        "secondary_label": "探索造物工房市集实体周边",
+        "secondary_href": "/merch-kodo/",
         "image": "/assets/media/editions/acg-daily-ui.webp?v=20261121-1",
-        "image_alt": "ACG Daily 可编程个人日报、发售日历与线下街区指南界面",
+        "image_alt": "ACG Daily 二次元日刊、发售日历与线下街区指南界面",
         "app_type": "WebApplication",
         "app_name": "ACG Daily",
         "app_category": "EntertainmentApplication",
@@ -243,7 +245,7 @@ PAGES = [
         "faqs": [
             ("ACG Daily 主要解决什么问题？", "帮助二次元爱好者在一个清爽的入口里集中查看每日动态、新番与游戏排期以及线下街区信息，减少跨平台零散刷帖的时间成本。"),
             ("ACG Daily 支持哪些平台？", "支持 Web 端与 Android 客户端，并与非雨 RealRain 统一账户体系互通。"),
-            ("ACG Daily 与交汇之地 Crossroads 是什么关系？", "ACG Daily 负责高频内容发现与日常陪伴，交汇之地 Crossroads 负责实体周边与创作者店铺消费，两者同属非雨 RealRain 产品矩阵。"),
+            ("ACG Daily 与造物工房市集 Kodo Market 是什么关系？", "ACG Daily 负责高频内容发现与发售日历陪伴，造物工房市集 Kodo Market 负责正版实体周边与独立店铺消费，两者同属非雨 RealRain 产品矩阵。"),
         ],
     },
     {
@@ -253,14 +255,14 @@ PAGES = [
         "og_locale": "en_US",
         "title": "ACG Daily | Anime Release Calendar, Programmable Fandom Feed & District Guide - RealRain",
         "description": "ACG Daily by RealRain brings together a programmable personal anime/manga/game daily digest, seasonal release calendar, offline district guide, and AI companion.",
-        "eyebrow": "ACG Daily · Programmable Media",
+        "eyebrow": "ACG Daily · Daily Digest & Calendar",
         "h1": "Anime Release Calendar & Programmable Personal ACG Daily",
-        "lead": "ACG Daily is RealRain's everyday fandom companion: tune your personal anime, manga, and game briefing, track seasonal broadcast and release calendars, explore offline districts, and connect naturally with Crossroads.",
+        "lead": "ACG Daily is RealRain's everyday fandom companion: tune your personal anime, manga, and game briefing, track seasonal broadcast and release calendars, explore offline districts, and connect naturally with Kodo Market.",
         "cta_label": "Open ACG Daily ↗",
         "cta_co": "https://daily.realrain.co/?utm_source=realrain_web&utm_medium=solution_page&utm_campaign=daily",
         "cta_art": "https://daily.realrain.art/?utm_source=realrain_web&utm_medium=solution_page&utm_campaign=daily",
-        "secondary_label": "Explore Crossroads Merch",
-        "secondary_href": "/en/crossroads/",
+        "secondary_label": "Explore Kodo Market Merch",
+        "secondary_href": "/en/merch-kodo/",
         "image": "/assets/media/editions/acg-daily-ui.webp?v=20261121-1",
         "image_alt": "ACG Daily programmable personal feed, release calendar, and district guide interface",
         "app_type": "WebApplication",
@@ -276,9 +278,9 @@ PAGES = [
         ],
         "faq_heading": "Frequently Asked Questions",
         "faqs": [
-            ("What makes ACG Daily different from standard news aggregators?", "ACG Daily lets you program your own signal—combining a focused daily briefing, release calendar, and offline district guide in one minimalist workspace."),
+            ("What makes ACG Daily different from standard news aggregators?", "ACG Daily lets you program your own signal, combining a focused daily briefing, release calendar, and offline district guide in one minimalist workspace."),
             ("Which platforms does ACG Daily support?", "ACG Daily is available on the web and Android, unified under your RealRain Account."),
-            ("How does ACG Daily connect to Crossroads?", "ACG Daily powers everyday discovery and release tracking, while Crossroads connects fans with independent creators and physical editions."),
+            ("How does ACG Daily connect to Kodo Market?", "ACG Daily powers everyday discovery and release tracking, while Kodo Market connects fans with independent creators and physical editions."),
         ],
     },
 ]
@@ -343,8 +345,8 @@ def render_page(cfg: dict) -> str:
     }
 
     nav_items = [
-        ("merch-kodo", "Merch Kodo" if is_en else "造物工房"),
         ("crossroads", "Crossroads" if is_en else "交汇之地"),
+        ("merch-kodo", "Merch Kodo / Market" if is_en else "造物工房 · 市集"),
         ("daily", "ACG Daily"),
     ]
     nav_html = "\n        ".join(
@@ -370,6 +372,7 @@ def render_page(cfg: dict) -> str:
     ld_json = json.dumps(graph, ensure_ascii=False, indent=2)
     e = html.escape
 
+    secondary_art_attr = f' data-art-href="{e(cfg["secondary_art_href"])}"' if cfg.get("secondary_art_href") else ""
     return f"""<!doctype html>
 <html lang="{cfg['html_lang']}">
 <head>
@@ -428,7 +431,7 @@ def render_page(cfg: dict) -> str:
       <p class="lead">{e(cfg['lead'])}</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="{e(cfg['cta_co'])}" data-art-href="{e(cfg['cta_art'])}">{e(cfg['cta_label'])}</a>
-        <a class="btn btn-ghost" href="{e(cfg['secondary_href'])}">{e(cfg['secondary_label'])}</a>
+        <a class="btn btn-ghost" href="{e(cfg['secondary_href'])}"{secondary_art_attr}>{e(cfg['secondary_label'])}</a>
       </div>
       <figure class="preview">
         <img src="{e(cfg['image'])}" alt="{e(cfg['image_alt'])}" width="1120" height="669" loading="eager" decoding="async" />
@@ -471,7 +474,7 @@ def render_page(cfg: dict) -> str:
         }});
       }}
       var s = document.createElement("script");
-      s.src = "/site-analytics.js?v=20261202";
+      s.src = "/site-analytics.js?v=20261220";
       s.async = true;
       document.head.appendChild(s);
     }})();

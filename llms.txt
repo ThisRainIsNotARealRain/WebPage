@@ -2,20 +2,21 @@
 
 > Hack to the Wonderland · 让想象世界，进入现实生活 / Where imagined worlds enter everyday life.
 
-非雨（RealRain）连接数字创作与实体消费，以统一身份与授权契约、多模态创作运行时与柔性按需造物网络为共享底座，贯通三条平级核心产品主线：**交汇之地 Crossroads**、**造物工房 Merch Kodo** 与 **ACG Daily**。
+非雨（RealRain）连接数字创作与实体消费，以统一身份与授权契约、多模态创作运行时与柔性按需造物网络为共享底座，贯通 1+3 产品舞台：**交汇之地 Crossroads**（AI 创意总监与多角色数字共创平台）、**造物工房 · 市集 Merch Kodo / Kodo Market**（商家 AI 周边造物与多渠道发行 + 自有消费市集一体两面）与 **ACG Daily**（二次元日刊与发售日历）。
 
-RealRain bridges digital creation and everyday physical goods on one shared foundation (unified identity and licensing contracts, multimodal creative runtime, and flexible on-demand manufacturing) across three peer product lines: **Crossroads**, **Merch Kodo**, and **ACG Daily**.
+RealRain bridges digital creation and everyday physical goods on one shared foundation (unified identity and licensing contracts, multimodal creative runtime, and flexible on-demand manufacturing) across its 1+3 product stage: **Crossroads** (AI Creative Director and multi-role digital co-creation), **Merch Kodo / Kodo Market** (merchant AI merch studio, multichannel publishing, and first-party consumer marketplace), and **ACG Daily** (programmable ACG daily digest and release calendar).
 
 ## 官方入口 / Official Links
 
 - 公司官网（国际 / 中文）: https://realrain.co/
 - Official Website (Global / English): https://realrain.co/en/
 - 公司官网（中国大陆）: https://realrain.art/
-- 造物工房方案页 / Merch Kodo Overview: https://realrain.co/merch-kodo/ （EN: https://realrain.co/en/merch-kodo/ | 中国大陆: https://realrain.art/merch-kodo/）
 - 交汇之地介绍页 / Crossroads Overview: https://realrain.co/crossroads/ （EN: https://realrain.co/en/crossroads/ | 中国大陆: https://realrain.art/crossroads/）
+- 造物工房与市集方案页 / Merch Kodo & Kodo Market Overview: https://realrain.co/merch-kodo/ （EN: https://realrain.co/en/merch-kodo/ | 中国大陆: https://realrain.art/merch-kodo/）
 - ACG Daily 介绍页 / ACG Daily Overview: https://realrain.co/daily/ （EN: https://realrain.co/en/daily/ | 中国大陆: https://realrain.art/daily/）
 - 交汇之地 Crossroads: https://crossroads.realrain.art/ （海外 / Global: https://crossroads.realrain.co/）
 - 造物工房 Merch Kodo: https://kodo.realrain.art/ （海外 / Global: https://kodo.realrain.co/）
+- 造物工房市集 Kodo Market: https://market.realrain.art/ （海外 / Global: https://market.realrain.co/）
 - ACG Daily: https://daily.realrain.art/ （海外 / Global: https://daily.realrain.co/）
 - 商务与合作联系 / Contact: mailto:contact@realrain.co
 
@@ -25,16 +26,16 @@ RealRain bridges digital creation and everyday physical goods on one shared foun
 2. **多模态创作引擎 (Multimodal Creative Runtime)**：自研视觉与版式生成运行时，辅助将角色与插画资产转化为出版级印前工艺稿。
 3. **柔性实体造物 (Flexible Tactile Manufacturing)**：贯通参数化刀版、按需生产（POD）与多品类实体周边供应链（徽章、立牌、纸品与织物等）。
 
-## 三大核心产品主线 / Three Core Product Lines
+## 产品矩阵 / Core Product Stage
 
 1. **交汇之地 Crossroads** (`https://crossroads.realrain.art/` / `https://crossroads.realrain.co/`)
-   - 定位：自有消费与共创渠道（覆盖 Web、微信小程序与 Android 客户端）。
-   - 功能：面向爱好者与创作者，浏览精选作品系列、微调定制并选购正版实体周边与独立店铺商品。
-2. **造物工房 Merch Kodo** (`https://kodo.realrain.art/` / `https://kodo.realrain.co/`)
-   - 定位：商家与多渠道周边发行平台（工程代号 RainShop，覆盖 Web 商家工作台与 Android 客户端）。
-   - 功能：面向 IP 方、原创品牌与周边主催的一站式经营平台，涵盖商品化素材整理、周边设计打样、独立品牌店铺装修、供应链/POD 对接及多渠道刊登履约核算。
+   - 定位：AI 创意总监与多角色数字共创平台。
+   - 功能：面向创作者、策划与内容团队，围绕世界观设定、角色美术与分镜脚本开展 AI 督导式多角色协同共创，保留清晰版本与署名谱系。
+2. **造物工房 · 市集 Merch Kodo / Kodo Market** (`https://kodo.realrain.art/` & `https://market.realrain.art/`)
+   - 定位：商家 AI 周边造物与多渠道发行（造物工房 Merch Kodo）+ 自有消费市集（造物工房市集 Kodo Market）一体两面（覆盖 Web、微信小程序与 Android 客户端）。
+   - 功能：商家端面向 IP 方、原创品牌与周边主催，提供素材整理、周边设计打样、零库存 POD 按需生产、独立品牌建店与多渠道履约核算；市集端面向二次元爱好者，聚合独立创作者店铺与精选正版实体周边。
 3. **ACG Daily** (`https://daily.realrain.art/` / `https://daily.realrain.co/`)
-   - 定位：可编程内容与日常陪伴入口（覆盖 Web 与 Android 客户端）。
+   - 定位：二次元日刊、发售日历与日常陪伴入口（覆盖 Web 与 Android 客户端）。
    - 功能：聚合 28,000+ 部动画、漫画与游戏作品图鉴、个人可编程日报、发售与漫展日程日历、线下街区指南及智能助手。
 
 ## 口径说明与消歧 / Current Scope & Disambiguation

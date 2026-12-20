@@ -898,12 +898,12 @@
     var stageTargets = isEn
       ? [
           { href: "https://crossroads." + baseDomain + "/" + langQuery, label: "Enter Crossroads · crossroads." + baseDomain + " ↗" },
-          { href: "https://kodo." + baseDomain + "/" + langQuery, label: "Enter Merch Kodo · kodo." + baseDomain + " ↗" },
+          { href: "https://kodo." + baseDomain + "/" + langQuery, label: "Enter Merch Kodo & Market · kodo." + baseDomain + " ↗" },
           { href: "https://daily." + baseDomain + "/", label: "Enter ACG Daily · daily." + baseDomain + " ↗" },
         ]
       : [
           { href: "https://crossroads." + baseDomain + "/", label: "进入交汇之地 crossroads." + baseDomain + " ↗" },
-          { href: "https://kodo." + baseDomain + "/", label: "进入造物工房 kodo." + baseDomain + " ↗" },
+          { href: "https://kodo." + baseDomain + "/", label: "进入造物工房 kodo." + baseDomain + " · 市集 market." + baseDomain + " ↗" },
           { href: "https://daily." + baseDomain + "/", label: "进入 ACG Daily · daily." + baseDomain + " ↗" },
         ];
 
@@ -1878,6 +1878,6 @@
   initLanguageChoice();
 
   if (location.origin === "https://realrain.co" || location.origin === "https://realrain.art") {
-    import("/site-analytics.js?v=20261202").catch(function () {});
+    import("/site-analytics.js?v=20261220").catch(function () {});
   }
 })();
