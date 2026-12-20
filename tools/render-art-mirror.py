@@ -82,6 +82,7 @@ def rewrite_html(html: str, route_path: str) -> str:
             1,
         )
         block = block.replace("https://kodo.realrain.co/", "https://kodo.realrain.art/")
+        block = block.replace("https://market.realrain.co/", "https://market.realrain.art/")
         block = block.replace("https://crossroads.realrain.co/", "https://crossroads.realrain.art/")
         block = block.replace("https://daily.realrain.co/", "https://daily.realrain.art/")
         return block
