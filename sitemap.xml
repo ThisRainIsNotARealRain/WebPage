@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://realrain.co/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://realrain.co/" />
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://realrain.co/en/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://realrain.co/" />
@@ -24,30 +24,8 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://realrain.co/" />
   </url>
   <url>
-    <loc>https://realrain.co/merch-kodo/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://realrain.co/merch-kodo/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://realrain.co/en/merch-kodo/" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://realrain.art/merch-kodo/" />
-    <xhtml:link rel="alternate" hreflang="en-CN" href="https://realrain.art/en/merch-kodo/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://realrain.co/merch-kodo/" />
-  </url>
-  <url>
-    <loc>https://realrain.co/en/merch-kodo/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://realrain.co/merch-kodo/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://realrain.co/en/merch-kodo/" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://realrain.art/merch-kodo/" />
-    <xhtml:link rel="alternate" hreflang="en-CN" href="https://realrain.art/en/merch-kodo/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://realrain.co/merch-kodo/" />
-  </url>
-  <url>
     <loc>https://realrain.co/crossroads/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://realrain.co/crossroads/" />
@@ -58,7 +36,7 @@
   </url>
   <url>
     <loc>https://realrain.co/en/crossroads/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://realrain.co/crossroads/" />
@@ -68,8 +46,52 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://realrain.co/crossroads/" />
   </url>
   <url>
+    <loc>https://realrain.co/merch-kodo/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://realrain.co/merch-kodo/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://realrain.co/en/merch-kodo/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://realrain.art/merch-kodo/" />
+    <xhtml:link rel="alternate" hreflang="en-CN" href="https://realrain.art/en/merch-kodo/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://realrain.co/merch-kodo/" />
+  </url>
+  <url>
+    <loc>https://realrain.co/en/merch-kodo/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://realrain.co/merch-kodo/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://realrain.co/en/merch-kodo/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://realrain.art/merch-kodo/" />
+    <xhtml:link rel="alternate" hreflang="en-CN" href="https://realrain.art/en/merch-kodo/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://realrain.co/merch-kodo/" />
+  </url>
+  <url>
+    <loc>https://realrain.co/kodo-market/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://realrain.co/kodo-market/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://realrain.co/en/kodo-market/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://realrain.art/kodo-market/" />
+    <xhtml:link rel="alternate" hreflang="en-CN" href="https://realrain.art/en/kodo-market/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://realrain.co/kodo-market/" />
+  </url>
+  <url>
+    <loc>https://realrain.co/en/kodo-market/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://realrain.co/kodo-market/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://realrain.co/en/kodo-market/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://realrain.art/kodo-market/" />
+    <xhtml:link rel="alternate" hreflang="en-CN" href="https://realrain.art/en/kodo-market/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://realrain.co/kodo-market/" />
+  </url>
+  <url>
     <loc>https://realrain.co/daily/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://realrain.co/daily/" />
@@ -80,7 +102,7 @@
   </url>
   <url>
     <loc>https://realrain.co/en/daily/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://realrain.co/daily/" />

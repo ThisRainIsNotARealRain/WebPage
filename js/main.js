@@ -889,22 +889,23 @@
     var dragVel = 0;
     var dragStartIdx = 0;
 
-    var stageGlowHex = ["#84B0CA", "#CCA67B", "#E54D3E"];
-    var stageGlowRgb = ["132, 176, 202", "204, 166, 123", "229, 77, 62"];
+    var stageGlowHex = ["#9BA9C2", "#CCA67B", "#CCA67B", "#E54D3E"];
+    var stageGlowRgb = ["155, 169, 194", "204, 166, 123", "204, 166, 123", "229, 77, 62"];
     var stageLink = (platform && platform.querySelector(".stage-link")) || document.querySelector(".stage-link");
     var isEn = /^en\b/i.test(document.documentElement.lang || "");
-    var baseDomain = resolveEcosystemDomain();
-    var langQuery = isEn && baseDomain === "realrain.art" ? "?lang=en" : "";
+    var langQuery = isEn ? "?lang=en" : "";
     var stageTargets = isEn
       ? [
-          { href: "https://crossroads." + baseDomain + "/" + langQuery, label: "Enter Crossroads · crossroads." + baseDomain + " ↗" },
-          { href: "https://kodo." + baseDomain + "/" + langQuery, label: "Enter Merch Kodo & Market · kodo." + baseDomain + " ↗" },
-          { href: "https://daily." + baseDomain + "/", label: "Enter ACG Daily · daily." + baseDomain + " ↗" },
+          { href: "https://crossroads.realrain.art/" + langQuery, label: "Enter Crossroads · crossroads.realrain.art ↗" },
+          { href: "https://kodo.realrain.art/" + langQuery, label: "Enter Merch Kodo · kodo.realrain.art ↗" },
+          { href: "https://market.realrain.art/" + langQuery, label: "Enter Kodo Market · market.realrain.art ↗" },
+          { href: "https://daily.realrain.art/", label: "Enter ACG Daily · daily.realrain.art ↗" },
         ]
       : [
-          { href: "https://crossroads." + baseDomain + "/", label: "进入交汇之地 crossroads." + baseDomain + " ↗" },
-          { href: "https://kodo." + baseDomain + "/", label: "进入造物工房 kodo." + baseDomain + " · 市集 market." + baseDomain + " ↗" },
-          { href: "https://daily." + baseDomain + "/", label: "进入 ACG Daily · daily." + baseDomain + " ↗" },
+          { href: "https://crossroads.realrain.art/", label: "进入交汇之地 · crossroads.realrain.art ↗" },
+          { href: "https://kodo.realrain.art/", label: "进入造物工房 · kodo.realrain.art ↗" },
+          { href: "https://market.realrain.art/", label: "进入造物市集 · market.realrain.art ↗" },
+          { href: "https://daily.realrain.art/", label: "进入 ACG Daily · daily.realrain.art ↗" },
         ];
 
     function syncTabs(idx) {
@@ -951,8 +952,8 @@
       var isMobile = cachedIsMobile;
       var isPhone = cachedIsPhone;
       var rx = isPhone
-        ? Math.round(stageW * 0.42)
-        : (isMobile ? Math.round(stageW * 0.34) : Math.min(430, Math.round(stageW * 0.39)));
+        ? Math.round(stageW * 0.365)
+        : (isMobile ? Math.round(stageW * 0.30) : Math.min(374, Math.round(stageW * 0.34)));
       var stepAngle = (Math.PI * 2) / total;
 
       for (var i = 0; i < total; i++) {
@@ -961,14 +962,15 @@
         var cosT = Math.cos(theta);
         var sinT = Math.sin(theta);
         var normFront = (cosT + 1) * 0.5;
+        var backFade = Math.max(0, Math.min(1, (cosT + 0.85) / 0.85));
 
-        var isFlankHover = hoveredIdx === i && Math.abs(delta) > 0.25;
+        var isFlankHover = hoveredIdx === i && Math.abs(delta) > 0.25 && cosT > -0.35;
         var x = sinT * rx;
         // Center sits crisp at z = 0, scale = 1 (1:1 native UI rendering); flanking cards recede in depth
-        var z = (normFront - 1) * (isPhone ? 120 : (isMobile ? 120 : 175));
+        var z = (normFront - 1) * (isPhone ? 160 : (isMobile ? 160 : 235));
         var y = (1 - normFront) * -8;
         var rotY = -sinT * (isPhone ? 10 : (isMobile ? 11 : 14));
-        var scale = (isPhone ? (0.78 + 0.22 * normFront) : (0.71 + 0.29 * normFront)) + (isFlankHover ? 0.036 : 0);
+        var scale = (isPhone ? (0.76 + 0.24 * normFront) : (0.68 + 0.32 * normFront)) + (isFlankHover ? 0.036 : 0);
 
         var dist = Math.abs(delta);
         var baseOpacity = dist < 0.05
@@ -976,7 +978,7 @@
           : (isPhone
             ? Math.max(0.32, 0.68 - dist * 0.12)
             : Math.max(isMobile ? 0.30 : 0.50, (isMobile ? 0.64 : 0.82) - dist * 0.22));
-        var opacity = isFlankHover ? Math.min(0.95, baseOpacity + 0.22) : baseOpacity;
+        var opacity = (isFlankHover ? Math.min(0.95, baseOpacity + 0.22) : baseOpacity) * backFade;
         var zIdx = Math.round((cosT + 2) * 20);
 
         var el = cards[i];
@@ -985,7 +987,7 @@
           "rotateY(" + rotY.toFixed(2) + "deg) scale(" + scale.toFixed(3) + ")";
         el.style.opacity = opacity.toFixed(3);
         el.style.zIndex = String(zIdx);
-        el.style.pointerEvents = cosT < -0.92 ? "none" : "auto";
+        el.style.pointerEvents = cosT < -0.35 ? "none" : "auto";
 
         var meta = metas[i];
         if (meta) {
@@ -1827,24 +1829,16 @@
     }, { passive: true });
   }
 
-  function resolveEcosystemDomain() {
-    var host = (location.hostname || "").toLowerCase();
-    if (/(?:^|\.)realrain\.co$/.test(host)) return "realrain.co";
-    if (/(?:^|\.)realrain\.art$/.test(host)) return "realrain.art";
-    return /^en\b/i.test(document.documentElement.lang || "") ? "realrain.co" : "realrain.art";
-  }
-
   function initEcosystemLinks() {
-    var baseDomain = resolveEcosystemDomain();
     var isEn = /^en\b/i.test(document.documentElement.lang || "");
-    var crossroadsHref = "https://crossroads." + baseDomain + (isEn && baseDomain === "realrain.art" ? "/?lang=en" : "/");
+    var crossroadsHref = "https://crossroads.realrain.art/" + (isEn ? "?lang=en" : "");
     var ctaLinks = document.querySelectorAll("[data-crossroads-cta]");
     for (var i = 0; i < ctaLinks.length; i++) {
       ctaLinks[i].setAttribute("href", crossroadsHref);
     }
     var domainLabels = document.querySelectorAll("[data-crossroads-domain]");
     for (var j = 0; j < domainLabels.length; j++) {
-      domainLabels[j].textContent = "crossroads." + baseDomain + " ↗";
+      domainLabels[j].textContent = "crossroads.realrain.art ↗";
     }
   }
 
@@ -1878,6 +1872,6 @@
   initLanguageChoice();
 
   if (location.origin === "https://realrain.co" || location.origin === "https://realrain.art") {
-    import("/site-analytics.js?v=20261220").catch(function () {});
+    import("/site-analytics.js?v=20261223").catch(function () {});
   }
 })();

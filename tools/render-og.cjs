@@ -5,7 +5,7 @@ const fs = require("fs");
 const path = require("path");
 const { chromium } = require(
   process.env.PLAYWRIGHT_CORE ||
-    "C:/Users/BeichenXu/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core"
+    "/home/beichenxu/dev/ipbible/node_modules/playwright"
 );
 
 const ROOT = path.resolve(__dirname, "..");
@@ -218,7 +218,7 @@ const HTML = `<!doctype html>
     <div class="center">
       <div class="seal">REALRAIN · HACK TO THE WONDERLAND</div>
       <h1>让想象世界，<br>进入现实生活。</h1>
-      <p class="sub">多模态智能 · 可编程契约 · 交汇之地 · 造物工房与市集 · ACG Daily</p>
+      <p class="sub">交汇之地 · 造物工房 · 造物市集 · ACG Daily</p>
     </div>
     <div class="bottom">
       <span>Hack to the Wonderland</span>
@@ -231,7 +231,7 @@ const HTML = `<!doctype html>
 (async () => {
   const browser = await chromium.launch({
     headless: true,
-    executablePath: process.env.CHROME_PATH || "C:/Program Files/Google/Chrome/Application/chrome.exe"
+    ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {})
   });
   try {
     const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });

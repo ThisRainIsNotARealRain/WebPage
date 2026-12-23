@@ -29,6 +29,8 @@ HTML_ROUTES = (
     ("en/index.html", "/en/"),
     ("merch-kodo/index.html", "/merch-kodo/"),
     ("en/merch-kodo/index.html", "/en/merch-kodo/"),
+    ("kodo-market/index.html", "/kodo-market/"),
+    ("en/kodo-market/index.html", "/en/kodo-market/"),
     ("crossroads/index.html", "/crossroads/"),
     ("en/crossroads/index.html", "/en/crossroads/"),
     ("daily/index.html", "/daily/"),

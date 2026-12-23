@@ -18,6 +18,7 @@ const installedKey = Symbol.for('realrain.site-analytics');
 const pageTitles = {
   '/': '首页', '/en': '英文首页',
   '/merch-kodo': '造物工房方案', '/en/merch-kodo': 'Merch Kodo',
+  '/kodo-market': '造物市集介绍', '/en/kodo-market': 'Kodo Market',
   '/crossroads': '交汇之地介绍', '/en/crossroads': 'Crossroads',
   '/daily': 'ACG Daily 介绍', '/en/daily': 'ACG Daily',
   '/explore': '发现', '/community/market': '市集',
