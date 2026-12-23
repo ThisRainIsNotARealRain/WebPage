@@ -52,7 +52,7 @@
     {
       "@type": "SoftwareApplication",
       "name": "Merch Kodo",
-      "url": "https://kodo.realrain.art/",
+      "url": "https://kodo.realrain.co/",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web, Android",
       "description": "Merch Kodo by RealRain is the merchant workbench for IP holders, indie brands, and circles covering print-ready AI merch sampling, zero-inventory POD, branded storefronts, and multichannel publishing.",
@@ -86,7 +86,7 @@
           "name": "How do Merch Kodo and Kodo Market divide responsibilities?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Merch Kodo (kodo.realrain.art) is the merchant workbench for product development and publishing, while Kodo Market (market.realrain.art) is the first-party consumer marketplace where fans shop."
+            "text": "Merch Kodo (kodo.realrain.co) is the merchant workbench for product development and publishing, while Kodo Market (market.realrain.co) is the first-party consumer marketplace where fans shop."
           }
         }
       ]
@@ -166,7 +166,7 @@ footer a:hover{color:var(--ink)}
       <h1>AI Merch Studio &amp; Multichannel Publishing Workbench</h1>
       <p class="lead">Merch Kodo equips IP holders, indie brands, and creator circles with print-ready die-lines, zero-inventory POD fulfillment, branded direct storefronts, and unified multichannel catalog and order management.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://kodo.realrain.art/?lang=en&amp;utm_source=realrain_web&amp;utm_medium=solution_page&amp;utm_campaign=merch-kodo">Open Merch Kodo · kodo.realrain.art ↗</a>
+        <a class="btn btn-primary" href="https://kodo.realrain.co/?lang=en&amp;utm_source=realrain_web&amp;utm_medium=solution_page&amp;utm_campaign=merch-kodo" data-product-cta="kodo">Open Merch Kodo · kodo.realrain.co ↗</a>
         <a class="btn btn-ghost" href="/en/kodo-market/">Explore Kodo Market</a>
       </div>
       <figure class="preview">
@@ -188,7 +188,7 @@ footer a:hover{color:var(--ink)}
       <div class="faq">
         <details open><summary>Who is Merch Kodo built for?</summary><p>Merch Kodo is built for IP holders, independent artists, doujin circles, and physical merchandise brands managing design, production, and multichannel sales.</p></details>
         <details><summary>Does Merch Kodo support zero-inventory print on demand?</summary><p>Yes. Creators can publish POD drops with flexible production and fulfillment, avoiding high upfront MOQs and leftover inventory.</p></details>
-        <details><summary>How do Merch Kodo and Kodo Market divide responsibilities?</summary><p>Merch Kodo (kodo.realrain.art) is the merchant workbench for product development and publishing, while Kodo Market (market.realrain.art) is the first-party consumer marketplace where fans shop.</p></details>
+        <details><summary>How do Merch Kodo and Kodo Market divide responsibilities?</summary><p>Merch Kodo (kodo.realrain.co) is the merchant workbench for product development and publishing, while Kodo Market (market.realrain.co) is the first-party consumer marketplace where fans shop.</p></details>
       </div>
     </section>
 
@@ -210,6 +210,15 @@ footer a:hover{color:var(--ink)}
 
   <script>
     (function () {
+      var host = (location.hostname || "").toLowerCase();
+      if (/(?:^|\.)realrain\.art$/.test(host)) {
+        var cta = document.querySelector("[data-product-cta]");
+        if (cta) {
+          var href = cta.getAttribute("href") || "";
+          cta.setAttribute("href", href.replace(/\.realrain\.co(?=\/|$)/, ".realrain.art"));
+          cta.textContent = (cta.textContent || "").replace(/\.realrain\.co/g, ".realrain.art");
+        }
+      }
       var s = document.createElement("script");
       s.type = "module";
       s.src = "/site-analytics.js?v=20261223";

@@ -52,7 +52,7 @@
     {
       "@type": "WebApplication",
       "name": "交汇之地 Crossroads",
-      "url": "https://crossroads.realrain.art/",
+      "url": "https://crossroads.realrain.co/",
       "applicationCategory": "DesignApplication",
       "operatingSystem": "Web",
       "description": "交汇之地 Crossroads 是非雨 RealRain 打造的 AI 创意总监与多角色数字共创平台，支持创作者与内容团队在统一设定约束下开展世界观构建、角色美术与视觉叙事协同。",
@@ -166,7 +166,7 @@ footer a:hover{color:var(--ink)}
       <h1>AI 创意总监与多角色数字共创平台</h1>
       <p class="lead">交汇之地（Crossroads）面向原创作者、企划与内容团队，提供由 AI 创意总监协同督导的数字共创工作流。在统一的角色与世界观约束下，多角色分工推进设定、分镜与视觉资产，让数字创意清晰演进。</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://crossroads.realrain.art/?utm_source=realrain_web&amp;utm_medium=solution_page&amp;utm_campaign=crossroads">进入交汇之地 crossroads.realrain.art ↗</a>
+        <a class="btn btn-primary" href="https://crossroads.realrain.co/?utm_source=realrain_web&amp;utm_medium=solution_page&amp;utm_campaign=crossroads" data-product-cta="crossroads">进入交汇之地 crossroads.realrain.co ↗</a>
         <a class="btn btn-ghost" href="/merch-kodo/">了解造物工房 Merch Kodo</a>
       </div>
       <figure class="preview">
@@ -210,6 +210,15 @@ footer a:hover{color:var(--ink)}
 
   <script>
     (function () {
+      var host = (location.hostname || "").toLowerCase();
+      if (/(?:^|\.)realrain\.art$/.test(host)) {
+        var cta = document.querySelector("[data-product-cta]");
+        if (cta) {
+          var href = cta.getAttribute("href") || "";
+          cta.setAttribute("href", href.replace(/\.realrain\.co(?=\/|$)/, ".realrain.art"));
+          cta.textContent = (cta.textContent || "").replace(/\.realrain\.co/g, ".realrain.art");
+        }
+      }
       var s = document.createElement("script");
       s.type = "module";
       s.src = "/site-analytics.js?v=20261223";

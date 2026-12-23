@@ -52,7 +52,7 @@
     {
       "@type": "SoftwareApplication",
       "name": "造物工房 Merch Kodo",
-      "url": "https://kodo.realrain.art/",
+      "url": "https://kodo.realrain.co/",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web, Android",
       "description": "造物工房 Merch Kodo 是非雨 RealRain 面向 IP 方、社团与独立商家的 AI 周边造物与多渠道发行工作台，提供参数化刀版打样、零库存 POD 按需生产、品牌直营店与履约核算。",
@@ -86,7 +86,7 @@
           "name": "造物工房与造物市集 Kodo Market 有何分工？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "造物工房（kodo.realrain.art）是商家经营与发行工作台，造物市集（market.realrain.art）是面向消费者的自有市集渠道，商家可一键将商品发布到造物市集或自有品牌直营店。"
+            "text": "造物工房（kodo.realrain.co）是商家经营与发行工作台，造物市集（market.realrain.co）是面向消费者的自有市集渠道，商家可一键将商品发布到造物市集或自有品牌直营店。"
           }
         }
       ]
@@ -166,7 +166,7 @@ footer a:hover{color:var(--ink)}
       <h1>商家 AI 周边造物与多渠道发行工作台</h1>
       <p class="lead">造物工房（Merch Kodo）面向 IP 方、同人社团与独立周边商家，一站式打通素材整理、参数化刀版打样、零库存 POD 按需生产、品牌独立直营店与多渠道刊登履约。</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://kodo.realrain.art/?utm_source=realrain_web&amp;utm_medium=solution_page&amp;utm_campaign=merch-kodo">进入造物工房 kodo.realrain.art ↗</a>
+        <a class="btn btn-primary" href="https://kodo.realrain.co/?utm_source=realrain_web&amp;utm_medium=solution_page&amp;utm_campaign=merch-kodo" data-product-cta="kodo">进入造物工房 kodo.realrain.co ↗</a>
         <a class="btn btn-ghost" href="/kodo-market/">了解造物市集 Kodo Market</a>
       </div>
       <figure class="preview">
@@ -188,7 +188,7 @@ footer a:hover{color:var(--ink)}
       <div class="faq">
         <details open><summary>造物工房 Merch Kodo 主要面向哪些用户？</summary><p>主要服务 IP 版权方、原创作者、同人社团及独立周边品牌商家，帮助完成周边商品开发、生产履约与多渠道经营。</p></details>
         <details><summary>是否支持无库存 POD 按需生产与小批量打样？</summary><p>支持。工作台直接对接柔性按需生产（POD）与多工艺供应链，可根据作品热度灵活选择按需生产或小批量现货发售。</p></details>
-        <details><summary>造物工房与造物市集 Kodo Market 有何分工？</summary><p>造物工房（kodo.realrain.art）是商家经营与发行工作台，造物市集（market.realrain.art）是面向消费者的自有市集渠道，商家可一键将商品发布到造物市集或自有品牌直营店。</p></details>
+        <details><summary>造物工房与造物市集 Kodo Market 有何分工？</summary><p>造物工房（kodo.realrain.co）是商家经营与发行工作台，造物市集（market.realrain.co）是面向消费者的自有市集渠道，商家可一键将商品发布到造物市集或自有品牌直营店。</p></details>
       </div>
     </section>
 
@@ -210,6 +210,15 @@ footer a:hover{color:var(--ink)}
 
   <script>
     (function () {
+      var host = (location.hostname || "").toLowerCase();
+      if (/(?:^|\.)realrain\.art$/.test(host)) {
+        var cta = document.querySelector("[data-product-cta]");
+        if (cta) {
+          var href = cta.getAttribute("href") || "";
+          cta.setAttribute("href", href.replace(/\.realrain\.co(?=\/|$)/, ".realrain.art"));
+          cta.textContent = (cta.textContent || "").replace(/\.realrain\.co/g, ".realrain.art");
+        }
+      }
       var s = document.createElement("script");
       s.type = "module";
       s.src = "/site-analytics.js?v=20261223";

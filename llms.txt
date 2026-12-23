@@ -15,10 +15,10 @@ RealRain bridges digital creation and everyday physical goods on one shared foun
 - 造物工房介绍页 / Merch Kodo Overview: https://realrain.co/merch-kodo/ （EN: https://realrain.co/en/merch-kodo/ | 中国大陆: https://realrain.art/merch-kodo/）
 - 造物市集介绍页 / Kodo Market Overview: https://realrain.co/kodo-market/ （EN: https://realrain.co/en/kodo-market/ | 中国大陆: https://realrain.art/kodo-market/）
 - ACG Daily 介绍页 / ACG Daily Overview: https://realrain.co/daily/ （EN: https://realrain.co/en/daily/ | 中国大陆: https://realrain.art/daily/）
-- 交汇之地 Crossroads: https://crossroads.realrain.art/
-- 造物工房 Merch Kodo: https://kodo.realrain.art/
-- 造物市集 Kodo Market: https://market.realrain.art/
-- ACG Daily: https://daily.realrain.art/
+- 交汇之地 Crossroads: https://crossroads.realrain.co/ （中国大陆: https://crossroads.realrain.art/）
+- 造物工房 Merch Kodo: https://kodo.realrain.co/ （中国大陆: https://kodo.realrain.art/）
+- 造物市集 Kodo Market: https://market.realrain.co/ （中国大陆: https://market.realrain.art/）
+- ACG Daily: https://daily.realrain.co/ （中国大陆: https://daily.realrain.art/）
 - 商务与合作联系 / Contact: mailto:contact@realrain.co
 
 ## 共享底层底座 / Shared Foundation
@@ -29,16 +29,16 @@ RealRain bridges digital creation and everyday physical goods on one shared foun
 
 ## 产品矩阵 / Core Product Stage
 
-1. **交汇之地 Crossroads** (`https://crossroads.realrain.art/`)
+1. **交汇之地 Crossroads** (`https://crossroads.realrain.co/` / `https://crossroads.realrain.art/`)
    - 定位：AI 创意总监与多角色数字共创平台。
    - 功能：面向创作者、策划与内容团队，围绕世界观设定、角色美术与分镜脚本开展 AI 督导式多角色协同共创，保留清晰版本与署名谱系。
-2. **造物工房 Merch Kodo** (`https://kodo.realrain.art/`)
+2. **造物工房 Merch Kodo** (`https://kodo.realrain.co/` / `https://kodo.realrain.art/`)
    - 定位：商家 AI 周边造物与多渠道发行工作台（覆盖 Web 与 Android 客户端）。
    - 功能：面向 IP 方、原创品牌与周边主催，提供素材整理、周边设计打样、零库存 POD 按需生产、独立品牌建店与多渠道履约核算。
-3. **造物市集 Kodo Market** (`https://market.realrain.art/`)
+3. **造物市集 Kodo Market** (`https://market.realrain.co/` / `https://market.realrain.art/`)
    - 定位：自有周边消费市集与交易渠道（覆盖 Web、微信小程序与 Android 客户端）。
    - 功能：面向二次元爱好者，聚合原创系列、独立创作者店铺与精选正版实体周边。
-4. **ACG Daily** (`https://daily.realrain.art/`)
+4. **ACG Daily** (`https://daily.realrain.co/` / `https://daily.realrain.art/`)
    - 定位：二次元日刊、发售日历与日常陪伴入口（覆盖 Web 与 Android 客户端）。
    - 功能：聚合 28,000+ 部动画、漫画与游戏作品图鉴、个人可编程日报、发售与漫展日程日历、线下街区指南及智能助手。
 

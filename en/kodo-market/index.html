@@ -52,7 +52,7 @@
     {
       "@type": "ShoppingApplication",
       "name": "Kodo Market",
-      "url": "https://market.realrain.art/",
+      "url": "https://market.realrain.co/",
       "applicationCategory": "ShoppingApplication",
       "operatingSystem": "Web, WeChat Mini-Program, Android",
       "description": "Kodo Market by RealRain is the first-party consumer marketplace across web, WeChat Mini-Program, and Android connecting fans with original series, indie shops, and authentic physical editions.",
@@ -70,7 +70,7 @@
           "name": "What is the official web address for Kodo Market?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Kodo Market is unified at market.realrain.art, alongside our official WeChat Mini-Program and consumer Android app."
+            "text": "Kodo Market is accessible on the web at market.realrain.co, alongside our official WeChat Mini-Program and consumer Android app."
           }
         },
         {
@@ -86,7 +86,7 @@
           "name": "How can creators or brands sell on Kodo Market?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Creators and merchants prepare designs, SKUs, and storefronts in Merch Kodo (kodo.realrain.art) and publish directly to Kodo Market."
+            "text": "Creators and merchants prepare designs, SKUs, and storefronts in Merch Kodo (kodo.realrain.co) and publish directly to Kodo Market."
           }
         }
       ]
@@ -164,9 +164,9 @@ footer a:hover{color:var(--ink)}
       </ol>
       <p class="eyebrow">Kodo Market · Consumer Marketplace</p>
       <h1>Discover Original Series, Indie Shops &amp; Physical Editions</h1>
-      <p class="lead">Kodo Market is RealRain&#x27;s first-party consumer marketplace across web (market.realrain.art), WeChat Mini-Program, and Android. Browse curated original series and indie creator shops with transparent materials, craft specs, and delivery timelines.</p>
+      <p class="lead">Kodo Market is RealRain&#x27;s first-party consumer marketplace across web (market.realrain.co), WeChat Mini-Program, and Android. Browse curated original series and indie creator shops with transparent materials, craft specs, and delivery timelines.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://market.realrain.art/?lang=en&amp;utm_source=realrain_web&amp;utm_medium=solution_page&amp;utm_campaign=kodo-market">Visit Kodo Market · market.realrain.art ↗</a>
+        <a class="btn btn-primary" href="https://market.realrain.co/?lang=en&amp;utm_source=realrain_web&amp;utm_medium=solution_page&amp;utm_campaign=kodo-market" data-product-cta="market">Visit Kodo Market · market.realrain.co ↗</a>
         <a class="btn btn-ghost" href="/en/merch-kodo/">Publish with Merch Kodo</a>
       </div>
       <figure class="preview">
@@ -186,9 +186,9 @@ footer a:hover{color:var(--ink)}
     <section class="sec">
       <h2>Frequently Asked Questions</h2>
       <div class="faq">
-        <details open><summary>What is the official web address for Kodo Market?</summary><p>Kodo Market is unified at market.realrain.art, alongside our official WeChat Mini-Program and consumer Android app.</p></details>
+        <details open><summary>What is the official web address for Kodo Market?</summary><p>Kodo Market is accessible on the web at market.realrain.co, alongside our official WeChat Mini-Program and consumer Android app.</p></details>
         <details><summary>How are editions on Kodo Market produced and fulfilled?</summary><p>Listings connect directly to Merch Kodo&#x27;s authorized flexible supply chain, supporting both on-demand POD and small-batch stock with full order tracking.</p></details>
-        <details><summary>How can creators or brands sell on Kodo Market?</summary><p>Creators and merchants prepare designs, SKUs, and storefronts in Merch Kodo (kodo.realrain.art) and publish directly to Kodo Market.</p></details>
+        <details><summary>How can creators or brands sell on Kodo Market?</summary><p>Creators and merchants prepare designs, SKUs, and storefronts in Merch Kodo (kodo.realrain.co) and publish directly to Kodo Market.</p></details>
       </div>
     </section>
 
@@ -210,6 +210,15 @@ footer a:hover{color:var(--ink)}
 
   <script>
     (function () {
+      var host = (location.hostname || "").toLowerCase();
+      if (/(?:^|\.)realrain\.art$/.test(host)) {
+        var cta = document.querySelector("[data-product-cta]");
+        if (cta) {
+          var href = cta.getAttribute("href") || "";
+          cta.setAttribute("href", href.replace(/\.realrain\.co(?=\/|$)/, ".realrain.art"));
+          cta.textContent = (cta.textContent || "").replace(/\.realrain\.co/g, ".realrain.art");
+        }
+      }
       var s = document.createElement("script");
       s.type = "module";
       s.src = "/site-analytics.js?v=20261223";

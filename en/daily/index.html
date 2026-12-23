@@ -52,7 +52,7 @@
     {
       "@type": "WebApplication",
       "name": "ACG Daily",
-      "url": "https://daily.realrain.art/",
+      "url": "https://daily.realrain.co/",
       "applicationCategory": "EntertainmentApplication",
       "operatingSystem": "Web, Android",
       "description": "ACG Daily by RealRain brings together a programmable personal anime/manga/game daily digest, seasonal release calendar, offline district guide, and AI companion.",
@@ -78,7 +78,7 @@
           "name": "Which platforms does ACG Daily support?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "ACG Daily is available on the web (daily.realrain.art) and Android, unified under your RealRain Account."
+            "text": "ACG Daily is available on the web (daily.realrain.co) and Android, unified under your RealRain Account."
           }
         },
         {
@@ -166,7 +166,7 @@ footer a:hover{color:var(--ink)}
       <h1>Anime Release Calendar &amp; Programmable Personal ACG Daily</h1>
       <p class="lead">ACG Daily is RealRain&#x27;s everyday fandom companion: tune your personal anime, manga, and game briefing, track seasonal broadcast and release calendars, explore offline districts, and connect naturally with Kodo Market.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://daily.realrain.art/?utm_source=realrain_web&amp;utm_medium=solution_page&amp;utm_campaign=daily">Open ACG Daily · daily.realrain.art ↗</a>
+        <a class="btn btn-primary" href="https://daily.realrain.co/?utm_source=realrain_web&amp;utm_medium=solution_page&amp;utm_campaign=daily" data-product-cta="daily">Open ACG Daily · daily.realrain.co ↗</a>
         <a class="btn btn-ghost" href="/en/kodo-market/">Explore Kodo Market</a>
       </div>
       <figure class="preview">
@@ -187,7 +187,7 @@ footer a:hover{color:var(--ink)}
       <h2>Frequently Asked Questions</h2>
       <div class="faq">
         <details open><summary>What makes ACG Daily different from standard news aggregators?</summary><p>ACG Daily lets you program your own signal, combining a focused daily briefing, release calendar, and offline district guide in one minimalist workspace.</p></details>
-        <details><summary>Which platforms does ACG Daily support?</summary><p>ACG Daily is available on the web (daily.realrain.art) and Android, unified under your RealRain Account.</p></details>
+        <details><summary>Which platforms does ACG Daily support?</summary><p>ACG Daily is available on the web (daily.realrain.co) and Android, unified under your RealRain Account.</p></details>
         <details><summary>How does ACG Daily connect to Kodo Market?</summary><p>ACG Daily powers everyday discovery and release tracking, while Kodo Market connects fans with independent creators and physical editions.</p></details>
       </div>
     </section>
@@ -210,6 +210,15 @@ footer a:hover{color:var(--ink)}
 
   <script>
     (function () {
+      var host = (location.hostname || "").toLowerCase();
+      if (/(?:^|\.)realrain\.art$/.test(host)) {
+        var cta = document.querySelector("[data-product-cta]");
+        if (cta) {
+          var href = cta.getAttribute("href") || "";
+          cta.setAttribute("href", href.replace(/\.realrain\.co(?=\/|$)/, ".realrain.art"));
+          cta.textContent = (cta.textContent || "").replace(/\.realrain\.co/g, ".realrain.art");
+        }
+      }
       var s = document.createElement("script");
       s.type = "module";
       s.src = "/site-analytics.js?v=20261223";

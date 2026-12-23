@@ -893,19 +893,20 @@
     var stageGlowRgb = ["155, 169, 194", "204, 166, 123", "204, 166, 123", "229, 77, 62"];
     var stageLink = (platform && platform.querySelector(".stage-link")) || document.querySelector(".stage-link");
     var isEn = /^en\b/i.test(document.documentElement.lang || "");
+    var baseDomain = resolveEcosystemDomain();
     var langQuery = isEn ? "?lang=en" : "";
     var stageTargets = isEn
       ? [
-          { href: "https://crossroads.realrain.art/" + langQuery, label: "Enter Crossroads · crossroads.realrain.art ↗" },
-          { href: "https://kodo.realrain.art/" + langQuery, label: "Enter Merch Kodo · kodo.realrain.art ↗" },
-          { href: "https://market.realrain.art/" + langQuery, label: "Enter Kodo Market · market.realrain.art ↗" },
-          { href: "https://daily.realrain.art/", label: "Enter ACG Daily · daily.realrain.art ↗" },
+          { href: "https://crossroads." + baseDomain + "/" + langQuery, label: "Enter Crossroads · crossroads." + baseDomain + " ↗" },
+          { href: "https://kodo." + baseDomain + "/" + langQuery, label: "Enter Merch Kodo · kodo." + baseDomain + " ↗" },
+          { href: "https://market." + baseDomain + "/" + langQuery, label: "Enter Kodo Market · market." + baseDomain + " ↗" },
+          { href: "https://daily." + baseDomain + "/", label: "Enter ACG Daily · daily." + baseDomain + " ↗" },
         ]
       : [
-          { href: "https://crossroads.realrain.art/", label: "进入交汇之地 · crossroads.realrain.art ↗" },
-          { href: "https://kodo.realrain.art/", label: "进入造物工房 · kodo.realrain.art ↗" },
-          { href: "https://market.realrain.art/", label: "进入造物市集 · market.realrain.art ↗" },
-          { href: "https://daily.realrain.art/", label: "进入 ACG Daily · daily.realrain.art ↗" },
+          { href: "https://crossroads." + baseDomain + "/", label: "进入交汇之地 · crossroads." + baseDomain + " ↗" },
+          { href: "https://kodo." + baseDomain + "/", label: "进入造物工房 · kodo." + baseDomain + " ↗" },
+          { href: "https://market." + baseDomain + "/", label: "进入造物市集 · market." + baseDomain + " ↗" },
+          { href: "https://daily." + baseDomain + "/", label: "进入 ACG Daily · daily." + baseDomain + " ↗" },
         ];
 
     function syncTabs(idx) {
@@ -1829,16 +1830,24 @@
     }, { passive: true });
   }
 
+  function resolveEcosystemDomain() {
+    var host = (location.hostname || "").toLowerCase();
+    if (/(?:^|\.)realrain\.co$/.test(host)) return "realrain.co";
+    if (/(?:^|\.)realrain\.art$/.test(host)) return "realrain.art";
+    return /^en\b/i.test(document.documentElement.lang || "") ? "realrain.co" : "realrain.art";
+  }
+
   function initEcosystemLinks() {
+    var baseDomain = resolveEcosystemDomain();
     var isEn = /^en\b/i.test(document.documentElement.lang || "");
-    var crossroadsHref = "https://crossroads.realrain.art/" + (isEn ? "?lang=en" : "");
+    var crossroadsHref = "https://crossroads." + baseDomain + (isEn ? "/?lang=en" : "/");
     var ctaLinks = document.querySelectorAll("[data-crossroads-cta]");
     for (var i = 0; i < ctaLinks.length; i++) {
       ctaLinks[i].setAttribute("href", crossroadsHref);
     }
     var domainLabels = document.querySelectorAll("[data-crossroads-domain]");
     for (var j = 0; j < domainLabels.length; j++) {
-      domainLabels[j].textContent = "crossroads.realrain.art ↗";
+      domainLabels[j].textContent = "crossroads." + baseDomain + " ↗";
     }
   }
 

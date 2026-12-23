@@ -52,7 +52,7 @@
     {
       "@type": "WebApplication",
       "name": "ACG Daily",
-      "url": "https://daily.realrain.art/",
+      "url": "https://daily.realrain.co/",
       "applicationCategory": "EntertainmentApplication",
       "operatingSystem": "Web, Android",
       "description": "ACG Daily 是非雨 RealRain 推出的二次元日刊与发售日历入口：提供个人可编程每日资讯流、动画/漫画/游戏发售日历、线下漫展街区指南与智能助手。",
@@ -78,7 +78,7 @@
           "name": "ACG Daily 支持哪些平台？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "支持 Web 端（daily.realrain.art）与 Android 客户端，并与非雨 RealRain 统一账户体系互通。"
+            "text": "支持 Web 端（daily.realrain.co）与 Android 客户端，并与非雨 RealRain 统一账户体系互通。"
           }
         },
         {
@@ -166,7 +166,7 @@ footer a:hover{color:var(--ink)}
       <h1>二次元日刊、发售日历与可编程个人日报</h1>
       <p class="lead">ACG Daily 为二次元爱好者整合高频日常体验：按个人偏好编排每日动画、漫画与游戏动态，跟踪播出与发售日历、探索线下二次元街区，并在统一账户下自然衔接造物市集实体周边发现。</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://daily.realrain.art/?utm_source=realrain_web&amp;utm_medium=solution_page&amp;utm_campaign=daily">打开 ACG Daily · daily.realrain.art ↗</a>
+        <a class="btn btn-primary" href="https://daily.realrain.co/?utm_source=realrain_web&amp;utm_medium=solution_page&amp;utm_campaign=daily" data-product-cta="daily">打开 ACG Daily · daily.realrain.co ↗</a>
         <a class="btn btn-ghost" href="/kodo-market/">探索造物市集实体周边</a>
       </div>
       <figure class="preview">
@@ -187,7 +187,7 @@ footer a:hover{color:var(--ink)}
       <h2>常见问题</h2>
       <div class="faq">
         <details open><summary>ACG Daily 主要解决什么问题？</summary><p>帮助二次元爱好者在一个清爽的入口里集中查看每日动态、新番与游戏排期以及线下街区信息，减少跨平台零散刷帖的时间成本。</p></details>
-        <details><summary>ACG Daily 支持哪些平台？</summary><p>支持 Web 端（daily.realrain.art）与 Android 客户端，并与非雨 RealRain 统一账户体系互通。</p></details>
+        <details><summary>ACG Daily 支持哪些平台？</summary><p>支持 Web 端（daily.realrain.co）与 Android 客户端，并与非雨 RealRain 统一账户体系互通。</p></details>
         <details><summary>ACG Daily 与造物市集 Kodo Market 是什么关系？</summary><p>ACG Daily 负责高频内容发现与发售日历陪伴，造物市集 Kodo Market 负责正版实体周边与独立店铺消费，两者同属非雨 RealRain 四条平级核心产品主线。</p></details>
       </div>
     </section>
@@ -210,6 +210,15 @@ footer a:hover{color:var(--ink)}
 
   <script>
     (function () {
+      var host = (location.hostname || "").toLowerCase();
+      if (/(?:^|\.)realrain\.art$/.test(host)) {
+        var cta = document.querySelector("[data-product-cta]");
+        if (cta) {
+          var href = cta.getAttribute("href") || "";
+          cta.setAttribute("href", href.replace(/\.realrain\.co(?=\/|$)/, ".realrain.art"));
+          cta.textContent = (cta.textContent || "").replace(/\.realrain\.co/g, ".realrain.art");
+        }
+      }
       var s = document.createElement("script");
       s.type = "module";
       s.src = "/site-analytics.js?v=20261223";

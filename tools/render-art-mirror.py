@@ -95,6 +95,18 @@ def rewrite_html(html: str, route_path: str) -> str:
         html,
         count=1,
     )
+
+    # 4. Rewrite static product subdomain links & visible domain labels for the realrain.art mirror
+    html = re.sub(
+        r"https://(crossroads|kodo|market|daily)\.realrain\.co\b",
+        r"https://\1.realrain.art",
+        html,
+    )
+    html = re.sub(
+        r"(?<!https://)\b(crossroads|kodo|market|daily)\.realrain\.co\b",
+        r"\1.realrain.art",
+        html,
+    )
     return html
 
 

@@ -52,7 +52,7 @@
     {
       "@type": "WebApplication",
       "name": "Crossroads",
-      "url": "https://crossroads.realrain.art/",
+      "url": "https://crossroads.realrain.co/",
       "applicationCategory": "DesignApplication",
       "operatingSystem": "Web",
       "description": "Crossroads by RealRain is an AI Creative Director and multi-role digital co-creation platform for creators and teams building worlds, characters, and visual stories with clear attribution.",
@@ -166,7 +166,7 @@ footer a:hover{color:var(--ink)}
       <h1>AI Creative Director &amp; Multi-Role Digital Co-Creation</h1>
       <p class="lead">Crossroads equips independent creators, storytellers, and creative teams with AI-supervised multi-role workflows. Keep character design, world lore, and visual direction coherent across collaborators from concept to production.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://crossroads.realrain.art/?lang=en&amp;utm_source=realrain_web&amp;utm_medium=solution_page&amp;utm_campaign=crossroads">Open Crossroads · crossroads.realrain.art ↗</a>
+        <a class="btn btn-primary" href="https://crossroads.realrain.co/?lang=en&amp;utm_source=realrain_web&amp;utm_medium=solution_page&amp;utm_campaign=crossroads" data-product-cta="crossroads">Open Crossroads · crossroads.realrain.co ↗</a>
         <a class="btn btn-ghost" href="/en/merch-kodo/">Explore Merch Kodo</a>
       </div>
       <figure class="preview">
@@ -210,6 +210,15 @@ footer a:hover{color:var(--ink)}
 
   <script>
     (function () {
+      var host = (location.hostname || "").toLowerCase();
+      if (/(?:^|\.)realrain\.art$/.test(host)) {
+        var cta = document.querySelector("[data-product-cta]");
+        if (cta) {
+          var href = cta.getAttribute("href") || "";
+          cta.setAttribute("href", href.replace(/\.realrain\.co(?=\/|$)/, ".realrain.art"));
+          cta.textContent = (cta.textContent || "").replace(/\.realrain\.co/g, ".realrain.art");
+        }
+      }
       var s = document.createElement("script");
       s.type = "module";
       s.src = "/site-analytics.js?v=20261223";
