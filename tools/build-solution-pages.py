@@ -21,11 +21,12 @@ ROOT = Path(__file__).resolve().parent.parent
 GSC_CO_ID = "OOME1cFBIqfPWIe4tlzrmNE7grsRuY8s_axk7-4SNHc"
 BING_ID = "29A28827F2D19CEDD50B5C5C47F5ED14"
 OG_IMAGE = "https://realrain.co/assets/media/art/realrain-og.jpg?v=20261223-1"
-CROSSROADS_OG_IMAGE = "https://realrain.co/assets/media/art/crossroads-og.jpg?v=20261230-1"
+CROSSROADS_OG_IMAGE = "https://realrain.co/assets/media/art/crossroads-og.jpg?v=20261230-2"
 
 def load_crossroads_hero_svg() -> str:
     raw = (ROOT / "assets" / "logo" / "crossroads-symbol-reverse.svg").read_text(encoding="utf-8")
-    raw = raw.replace("m3_2_", "cxdHero_")
+    raw = raw.replace("a4_2_", "cxdHero_")
+    raw = raw.replace(' id="under-wings"', "").replace(' id="over-bridge"', "").replace(' id="galaxy-orbit-dots"', "")
     import re
     raw = re.sub(r"<\?xml[^>]*\?>\s*", "", raw)
     raw = re.sub(r"<title>[\s\S]*?</title>\s*", "", raw)
@@ -105,7 +106,7 @@ PAGES = [
         "cta_subhost": "crossroads",
         "secondary_label": "了解造物工房 Merch Kodo",
         "secondary_href": "/merch-kodo/",
-        "image": "/assets/media/editions/crossroads-ui.webp?v=20261230-1",
+        "image": "/assets/media/editions/crossroads-ui.webp?v=20261230-2",
         "image_alt": "交汇之地 Crossroads AI 创意总监与多角色数字共创平台界面",
         "app_type": "WebApplication",
         "app_name": "交汇之地 Crossroads",
@@ -140,7 +141,7 @@ PAGES = [
         "cta_subhost": "crossroads",
         "secondary_label": "Explore Merch Kodo",
         "secondary_href": "/en/merch-kodo/",
-        "image": "/assets/media/editions/crossroads-ui.webp?v=20261230-1",
+        "image": "/assets/media/editions/crossroads-ui.webp?v=20261230-2",
         "image_alt": "Crossroads AI Creative Director and multi-role digital co-creation workspace interface",
         "app_type": "WebApplication",
         "app_name": "Crossroads",
@@ -461,9 +462,9 @@ def render_page(cfg: dict) -> str:
     e = html.escape
     is_crossroads = slug == "crossroads"
     og_image = CROSSROADS_OG_IMAGE if is_crossroads else OG_IMAGE
-    favicon_href = "/assets/logo/crossroads-favicon-32.png?v=20261230-1" if is_crossroads else "/assets/logo/favicon-64.png?v=20261123-1"
-    apple_icon_tag = '\n  <link rel="apple-touch-icon" sizes="180x180" href="/assets/logo/crossroads-apple-touch-icon.png?v=20261230-1" />' if is_crossroads else ""
-    theme_override = ":root{--accent:#a9b8fa;--border-hi:rgba(169,184,250,.38)}" if is_crossroads else ""
+    favicon_href = "/assets/logo/crossroads-favicon-32.png?v=20261230-2" if is_crossroads else "/assets/logo/favicon-64.png?v=20261123-1"
+    apple_icon_tag = '\n  <link rel="apple-touch-icon" sizes="180x180" href="/assets/logo/crossroads-apple-touch-icon.png?v=20261230-2" />' if is_crossroads else ""
+    theme_override = ":root{--accent:#68eaff;--border-hi:rgba(104,234,255,.38)}" if is_crossroads else ""
     eyebrow_block = (
         f'<div class="eyebrow-row">{load_crossroads_hero_svg()}<p class="eyebrow">{e(cfg["eyebrow"])}</p></div>'
         if is_crossroads

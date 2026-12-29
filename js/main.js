@@ -889,8 +889,8 @@
     var dragVel = 0;
     var dragStartIdx = 0;
 
-    var stageGlowHex = ["#A9B8FA", "#CCA67B", "#CCA67B", "#E54D3E"];
-    var stageGlowRgb = ["169, 184, 250", "204, 166, 123", "204, 166, 123", "229, 77, 62"];
+    var stageGlowHex = ["#68EAFF", "#CCA67B", "#CCA67B", "#E54D3E"];
+    var stageGlowRgb = ["104, 234, 255", "204, 166, 123", "204, 166, 123", "229, 77, 62"];
     var stageLink = (platform && platform.querySelector(".stage-link")) || document.querySelector(".stage-link");
     var isEn = /^en\b/i.test(document.documentElement.lang || "");
     var baseDomain = resolveEcosystemDomain();
