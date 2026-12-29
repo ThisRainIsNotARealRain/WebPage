@@ -21,6 +21,20 @@ ROOT = Path(__file__).resolve().parent.parent
 GSC_CO_ID = "OOME1cFBIqfPWIe4tlzrmNE7grsRuY8s_axk7-4SNHc"
 BING_ID = "29A28827F2D19CEDD50B5C5C47F5ED14"
 OG_IMAGE = "https://realrain.co/assets/media/art/realrain-og.jpg?v=20261223-1"
+CROSSROADS_OG_IMAGE = "https://realrain.co/assets/media/art/crossroads-og.jpg?v=20261230-1"
+
+def load_crossroads_hero_svg() -> str:
+    raw = (ROOT / "assets" / "logo" / "crossroads-symbol-reverse.svg").read_text(encoding="utf-8")
+    raw = raw.replace("m3_2_", "cxdHero_")
+    import re
+    raw = re.sub(r"<\?xml[^>]*\?>\s*", "", raw)
+    raw = re.sub(r"<title>[\s\S]*?</title>\s*", "", raw)
+    raw = raw.replace(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 24" shape-rendering="geometricPrecision" role="img">',
+        '<svg class="product-emblem product-emblem--crossroads" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 24" width="44" height="26" shape-rendering="geometricPrecision" aria-hidden="true" focusable="false">',
+        1,
+    )
+    return raw.strip()
 
 INLINE_CSS = """
 :root{--bg:#050606;--surface:#0c0e0e;--border:rgba(244,243,239,.1);--border-hi:rgba(140,162,155,.38);--ink:#f4f3ef;--muted:#a1a09c;--subtle:#7e7e79;--accent:#8ca29b;--font-display:"Songti SC","Noto Serif SC",Georgia,serif;--font-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Segoe UI",Roboto,sans-serif}
@@ -40,6 +54,10 @@ a{color:inherit}
 .breadcrumb{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--subtle);margin:0 0 18px;list-style:none;padding:0}
 .breadcrumb a{text-decoration:none}
 .breadcrumb a:hover{color:var(--ink)}
+.eyebrow-row{display:inline-flex;align-items:center;gap:12px;margin:0 0 14px}
+.eyebrow-row .eyebrow{margin:0}
+.product-emblem{display:block;flex-shrink:0}
+.product-emblem--crossroads{width:44px;height:26px}
 .eyebrow{margin:0 0 12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 h1{margin:0 0 18px;font-family:var(--font-display);font-weight:500;font-size:clamp(30px,4.5vw,46px);line-height:1.18;letter-spacing:-.01em}
 .lead{margin:0 0 28px;max-width:720px;color:var(--muted);font-size:16px;line-height:1.75}
@@ -68,7 +86,7 @@ h1{margin:0 0 18px;font-family:var(--font-display);font-weight:500;font-size:cla
 footer{padding:32px 0 48px;font-size:13px;color:var(--subtle);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer a{text-decoration:none;color:var(--muted)}
 footer a:hover{color:var(--ink)}
-@media (max-width:640px){.hero{padding:44px 0 32px}.nav-links{gap:10px;font-size:12px}}
+@media (max-width:640px){.wrap{padding:0 16px}.hero{padding:44px 0 32px}.top-nav-inner{gap:10px}.brand{font-size:15px}.nav-links{gap:8px;font-size:12px;overflow-x:auto;scrollbar-width:none}.nav-links::-webkit-scrollbar{display:none}.lang-pill{padding:2px 8px;font-size:11px}}
 """.strip()
 
 PAGES = [
@@ -87,7 +105,7 @@ PAGES = [
         "cta_subhost": "crossroads",
         "secondary_label": "了解造物工房 Merch Kodo",
         "secondary_href": "/merch-kodo/",
-        "image": "/assets/media/editions/crossroads-ui.webp?v=20261223-1",
+        "image": "/assets/media/editions/crossroads-ui.webp?v=20261230-1",
         "image_alt": "交汇之地 Crossroads AI 创意总监与多角色数字共创平台界面",
         "app_type": "WebApplication",
         "app_name": "交汇之地 Crossroads",
@@ -122,7 +140,7 @@ PAGES = [
         "cta_subhost": "crossroads",
         "secondary_label": "Explore Merch Kodo",
         "secondary_href": "/en/merch-kodo/",
-        "image": "/assets/media/editions/crossroads-ui.webp?v=20261223-1",
+        "image": "/assets/media/editions/crossroads-ui.webp?v=20261230-1",
         "image_alt": "Crossroads AI Creative Director and multi-role digital co-creation workspace interface",
         "app_type": "WebApplication",
         "app_name": "Crossroads",
@@ -441,6 +459,16 @@ def render_page(cfg: dict) -> str:
 
     ld_json = json.dumps(graph, ensure_ascii=False, indent=2)
     e = html.escape
+    is_crossroads = slug == "crossroads"
+    og_image = CROSSROADS_OG_IMAGE if is_crossroads else OG_IMAGE
+    favicon_href = "/assets/logo/crossroads-favicon-32.png?v=20261230-1" if is_crossroads else "/assets/logo/favicon-64.png?v=20261123-1"
+    apple_icon_tag = '\n  <link rel="apple-touch-icon" sizes="180x180" href="/assets/logo/crossroads-apple-touch-icon.png?v=20261230-1" />' if is_crossroads else ""
+    theme_override = ":root{--accent:#a9b8fa;--border-hi:rgba(169,184,250,.38)}" if is_crossroads else ""
+    eyebrow_block = (
+        f'<div class="eyebrow-row">{load_crossroads_hero_svg()}<p class="eyebrow">{e(cfg["eyebrow"])}</p></div>'
+        if is_crossroads
+        else f'<p class="eyebrow">{e(cfg["eyebrow"])}</p>'
+    )
 
     return f"""<!doctype html>
 <html lang="{cfg['html_lang']}">
@@ -464,18 +492,18 @@ def render_page(cfg: dict) -> str:
   <meta property="og:title" content="{e(cfg['title'])}" />
   <meta property="og:description" content="{e(cfg['description'])}" />
   <meta property="og:url" content="{canonical}" />
-  <meta property="og:image" content="{OG_IMAGE}" />
+  <meta property="og:image" content="{og_image}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{e(cfg['title'])}" />
   <meta name="twitter:description" content="{e(cfg['description'])}" />
-  <meta name="twitter:image" content="{OG_IMAGE}" />
-  <link rel="icon" type="image/png" sizes="64x64" href="/assets/logo/favicon-64.png?v=20261123-1" />
+  <meta name="twitter:image" content="{og_image}" />
+  <link rel="icon" type="image/png" href="{favicon_href}" />{apple_icon_tag}
   <script type="application/ld+json">
 {ld_json}
   </script>
-  <style>{INLINE_CSS}</style>
+  <style>{INLINE_CSS}{theme_override}</style>
 </head>
 <body>
   <header class="top-nav">
@@ -495,7 +523,7 @@ def render_page(cfg: dict) -> str:
         <li aria-hidden="true">/</li>
         <li aria-current="page">{e(cfg['app_name'])}</li>
       </ol>
-      <p class="eyebrow">{e(cfg['eyebrow'])}</p>
+      {eyebrow_block}
       <h1>{e(cfg['h1'])}</h1>
       <p class="lead">{e(cfg['lead'])}</p>
       <div class="cta-row">

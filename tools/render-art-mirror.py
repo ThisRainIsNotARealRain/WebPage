@@ -52,8 +52,8 @@ def rewrite_html(html: str, route_path: str) -> str:
         f'<meta property="og:url" content="{art_url}" />',
     )
     html = html.replace(
-        "https://realrain.co/assets/media/art/realrain-og.jpg",
-        "https://realrain.art/assets/media/art/realrain-og.jpg",
+        "https://realrain.co/assets/media/art/",
+        "https://realrain.art/assets/media/art/",
     )
 
     # 2. Ensure both realrain.art GSC verification and Bing verification are present
